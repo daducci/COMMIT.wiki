@@ -27,11 +27,11 @@ mex -setup
 In case of issues, please refer to the [MATLAB documentation](http://www.mathworks.ch/ch/help/matlab/matlab_external/what-you-need-to-build-mex-files.html).
 
 
-# Setup paths and global variables in MATLAB
+# Setup paths/variables in MATLAB
 
 Before using COMMIT, run this command in MATLAB:
 ```matlab
-COMMIT_Setup.m
+COMMIT_Setup
 ```
 
 `COMMIT` is ready to use!
