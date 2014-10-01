@@ -1,1 +1,1 @@
-Welcome to the COMMIT wiki!
+* [Install guide](https://github.com/daducci/COMMIT/wiki/Install)
