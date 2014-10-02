@@ -1,4 +1,4 @@
-# Comparison between COMMIT and LIFE on STN96 data from the LiFE original pubblication
+# Comparison between COMMIT and LIFE on STN96 data from the LiFE original publication
 
 ## Download data
 
