@@ -26,12 +26,14 @@ mex -setup
 ```
 In case of issues, please refer to the [MATLAB documentation](http://www.mathworks.ch/ch/help/matlab/matlab_external/what-you-need-to-build-mex-files.html).
 
+# Install the Camino toolkit
+
+`COMMIT` uses the [Camino](http://camino.org.uk) toolkit to generate the kernels.
+To install it, please follow the corresponding [documentation](http://cmic.cs.ucl.ac.uk/camino//index.php?n=Main.Installation).
 
 # Setup paths/variables in MATLAB
 
-Before using COMMIT, run this command in MATLAB:
-```matlab
-COMMIT_Setup
-```
+Before using COMMIT, you need to copy the file `COMMIT_Setup.txt` and rename it to `COMMIT_Setup.m`.
+Modify its content to set the paths to your specific needs, e.g. set `CAMINO_path` to the folder where you installed *Camino* in the previous step.
 
 `COMMIT` is ready to use!
