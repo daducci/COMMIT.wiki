@@ -114,7 +114,7 @@ niiNMSE_C = load_untouch_nii( fullfile('scan1','Tracking','PROB','Results_COMMIT
 niiMASK   = load_untouch_nii( fullfile('scan1','Tracking','PROB','dictionary_mask.nii') );
 ```
 
-Plot the NRMSE for LiFE:
+Plot the **NRMSE** for `LiFE`:
 ```matlab
 figure(1), imagesc( rot90(squeeze(niiNMSE_L.img(:,70,:))), [0 1] )
 axis ij image off, colorbar
@@ -123,13 +123,17 @@ title( sprintf('LiFE : %.2f +/- %.2f', mean(yL), std(yL) ))
 ```
 ![NRMSE for LiFE](https://github.com/daducci/COMMIT/blob/master/doc/demos/STN96/RESULTS_Fig1.png)
 
+
+Plot the **NRMSE** for `COMMIT`:
 ```matlab
 figure(2), imagesc( rot90(squeeze(niiNMSE_C.img(:,70,:))), [0 1] )
 axis ij image off, colorbar
 yC = niiNMSE_C.img( niiMASK.img>0 );
 title( sprintf('COMMIT : %.2f +/- %.2f', mean(yC), std(yC) ))
 ```
+![NRMSE for COMMIT](https://github.com/daducci/COMMIT/blob/master/doc/demos/STN96/RESULTS_Fig2.png)
 
+Compare the **NRMSE** histograms of the two models:
 ```matlab
 figure(3), set(gcf,'Color',[1 1 1]);
 cla, set(gca,'Color',[.97 .97 .97]); hold on
@@ -143,7 +147,9 @@ legend( 'LiFE', 'COMMIT' )
 xlabel( 'NRMSE' ), ylabel('frequency')
 title('LiFE vs COMMIT')
 ```
+![NRMSE for COMMIT](https://github.com/daducci/COMMIT/blob/master/doc/demos/STN96/RESULTS_Fig3.png)
 
+Compare the **NRMSE** voxel-by-voxel between the two models:
 ```matlab
 figure(4), set(gcf,'Color',[1 1 1]);
 cla, set(gca,'Color',[.97 .97 .97]); hold on
@@ -155,3 +161,4 @@ grid on, box on
 axis([0 1 0 1])
 xlabel( 'LiFE' ), ylabel( 'COMMIT' )
 ```
+![NRMSE for COMMIT](https://github.com/daducci/COMMIT/blob/master/doc/demos/STN96/RESULTS_Fig4.png)
