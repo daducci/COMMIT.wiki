@@ -114,7 +114,7 @@ niiNMSE_C = load_untouch_nii( fullfile('scan1','Tracking','PROB','Results_COMMIT
 niiMASK   = load_untouch_nii( fullfile('scan1','Tracking','PROB','dictionary_mask.nii') );
 ```
 
-Plot the **NRMSE** for `LiFE`:
+Plot the **NRMSE** for *LiFE*:
 ```matlab
 figure(1), imagesc( rot90(squeeze(niiNMSE_L.img(:,70,:))), [0 1] )
 axis ij image off, colorbar
@@ -124,7 +124,7 @@ title( sprintf('LiFE : %.2f +/- %.2f', mean(yL), std(yL) ))
 ![NRMSE for LiFE](https://github.com/daducci/COMMIT/blob/master/doc/demos/STN96/RESULTS_Fig1.png)
 
 
-Plot the **NRMSE** for `COMMIT`:
+Plot the **NRMSE** for *COMMIT*:
 ```matlab
 figure(2), imagesc( rot90(squeeze(niiNMSE_C.img(:,70,:))), [0 1] )
 axis ij image off, colorbar
