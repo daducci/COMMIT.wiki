@@ -1,3 +1,7 @@
-* [Installation guide](https://github.com/daducci/COMMIT/wiki/Install)
+#  Table of Content
 
-* [Demos](https://github.com/daducci/COMMIT/wiki/Demos)
+1. [Installation](install.md)
+
+2. [Getting started and demos](demos)
+
+3. [Frequently asked questions (FAQ)](faq.md)
