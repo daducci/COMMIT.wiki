@@ -1,1 +1,1 @@
-![](images/logo_DICE.png | width=100)
+![](images/logo_DICE.png)
