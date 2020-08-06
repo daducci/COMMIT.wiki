@@ -237,7 +237,7 @@ As shown in the output, the results are saved in the folder `Results_StickZeppel
 
 The following figure shows the **density of the tracts** [(Calamante et al., NeuroImage, 2010)](http://www.sciencedirect.com/science/article/pii/S1053811910009766) of the original tractogram (left) and of its optimized version (right):
 
-![Track-density](images/GettingStarted/demo01_track_density.png)
+![Track-density](images/demo01_track_density.png)
 
 It is also possible to visualize voxelwise maps of the corresponding contributions of the **extra-cellular space** (left) and other **isotropic contaminations** (right):
 

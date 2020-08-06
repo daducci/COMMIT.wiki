@@ -2,7 +2,7 @@
 * [Installation](Installation)
 * Tutorials
   * [Getting started](Getting-started)
-  * [COMMIT vs LiFE](COMMIT-vs_LIFE)
+  * [COMMIT vs LiFE](COMMIT-vs-LIFE)
   * [Advanced solvers](Advanced-solvers)
 * Additional information
   * [Conventions](Conventions)
