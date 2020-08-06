@@ -1,0 +1,1 @@
+![](images/logo_DICE.png | height=50)
