@@ -1,1 +1,1 @@
-![](images/logo_DICE.png)
+![](images/logo_DICE.png) **D**iffusion **I**maging and **C**onnectivity **E**stimation (DICE) lab
