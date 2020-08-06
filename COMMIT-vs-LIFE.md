@@ -158,7 +158,7 @@ yL = niiERR_L_img[ niiMASK_img>0 ]
 pylab.title( 'LiFE : %.1f%% +/- %.1f%%' % ( yL.mean(), yL.std() ) )
 ```
 
-![NRMSE for LiFE](images/RESULTS_Fig1.png)
+![NRMSE for LiFE](images/demo02_Fig1.png)
 
 The average fitting error is, in this case, pretty high, i.e. **69.7% ± 16.5%**. Also, we see that *LiFE* shows the highest errors in regions with crossing fibers and close to gray matter.
 
@@ -177,7 +177,7 @@ yC = niiERR_C_img[ niiMASK_img>0 ]
 pylab.title( 'COMMIT : %.1f%% +/- %.1f%%' % ( yC.mean(), yC.std() ) )
 ```
 
-![NRMSE for COMMIT](images/RESULTS_Fig2.png)
+![NRMSE for COMMIT](images/demo02_Fig2.png)
 
 The average fitting error is drastically reduced with *COMMIT*, i.e. (**19.3% ± 4.7%**). Also, a more homogeneous distribution of the errors can be observed, notably in crossing regions and in proximity to gray matter.
  
@@ -201,7 +201,7 @@ pylab.legend()
 pylab.title( 'Error distributions' )
 ```
 
-![Histograms comparison LiFE vs COMMIT](images/RESULTS_Fig3.png)
+![Histograms comparison LiFE vs COMMIT](images/demo02_Fig3.png)
 
 Also, we can directly compare their fitting errors *voxel-by-voxel* with the following scatter-plot:
 
@@ -219,7 +219,7 @@ pylab.ylabel( 'NRMSE [%] with COMMIT' )
 pylab.title( 'Error scatterplot' )
 ```
 
-![Scatterplot comparison LiFE vs COMMIT](images/RESULTS_Fig4.png)
+![Scatterplot comparison LiFE vs COMMIT](images/demo02_Fig4.png)
 
 As we can see, in all voxels the *COMMIT* model **always explains the data much better** than the *LiFE* model.
 
@@ -303,12 +303,12 @@ pylab.ylabel( 'RMSE [raw signal units] with COMMIT' )
 pylab.title( 'Error scatterplot' )
 ```
 
-![RMSE for LiFE](images/RESULTS_Fig5.png)
+![RMSE for LiFE](images/demo02_Fig5.png)
 
-![RMSE for COMMIT](images/LiFE_STN96/RESULTS_Fig6.png)
+![RMSE for COMMIT](images/LiFE_STN96/demo02_Fig6.png)
 
-![Histogram comparison LiFE vs COMMIT](images/RESULTS_Fig7.png)
+![Histogram comparison LiFE vs COMMIT](images/demo02_Fig7.png)
 
-![Scatterplot comparison LiFE vs COMMIT](images/RESULTS_Fig8.png)
+![Scatterplot comparison LiFE vs COMMIT](images/demo02_Fig8.png)
 
 As we can see, the results essentially lead to the the same results, as previously highlighted using the *NRMSE* metric, de facto showing the **superiority of the *COMMIT* model in explaining the measured diffusion MRI signal** with respect to *LiFE*.
