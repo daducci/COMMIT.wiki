@@ -305,7 +305,7 @@ pylab.title( 'Error scatterplot' )
 
 ![RMSE for LiFE](images/demo02_Fig5.png)
 
-![RMSE for COMMIT](images/LiFE_STN96/demo02_Fig6.png)
+![RMSE for COMMIT](images/demo02_Fig6.png)
 
 ![Histogram comparison LiFE vs COMMIT](images/demo02_Fig7.png)
 
