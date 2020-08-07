@@ -6,10 +6,10 @@ This wiki contains a series of tutorials/demos to show how to use the COMMIT fra
 * [[Installation]]
 * Tutorials
   * [[Getting started]]
-  * [[Importance-of-the-forward-model]]
-  * [[Advanced-solvers]]
+  * [[Importance of the forward model]]
+  * [[Advanced solvers]]
 * Additional information
   * [[Conventions]]
-  * [[Custom-forward-models]]
+  * [[Custom forward models]]
   * [How to "debug" your data](How-to-debug-your-data)
   * [Frequently asked questions (FAQ)](Frequently-asked-questions)
