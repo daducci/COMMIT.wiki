@@ -1,9 +1,8 @@
 In this example, we show the **importance of using adequate multi-compartment models** to be able to effectively evaluate the evidence of a tractogram, i.e. set of fiber tracts. For more information, please refer to the following abstract (#3148):
 
 > **On evaluating the accuracy and biological plausibility of diffusion MRI tractograms**  
-> *David Romascano, Alessandro Dal Palú, Jean-Philippe Thiran, and Alessandro Daducci*
-
-that recently has been **specially selected for a power pitch presentation** (less than 3% of submitted papers) at the annual *International Society for Magnetic Resonance in Medicine* (ISMRM) meeting in Toronto (30/05-05/06 2015).
+> *David Romascano, Alessandro Dal Palú, Jean-Philippe Thiran, and Alessandro Daducci*  
+> Proc. of *International Society for Magnetic Resonance in Medicine (ISMRM)*, 2015
 
 To this aim, we evaluate the performance of the the *LiFE* model that was recently described in [(Pestilli et al, Nat Methods, Sep 2014)](http://www.nature.com/nmeth/journal/v11/n10/abs/nmeth.3098.html) on STN96 data from the original publication. To model the diffusion MR signal in each voxel, **LiFE considers only contributions arising from the tracts** crossing a particular voxel (i.e. restricted diffusion). Notably, *LiFE* does not consider the extra-cellular space around the fibers (i.e. hindered diffusion) and all the partial volume that can occur with gray matter and CSF. On the other hand, *COMMIT* can account for all possible compartments that contribute to the signal in a voxel.
 

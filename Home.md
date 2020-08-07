@@ -2,14 +2,14 @@ This wiki contains a series of tutorials/demos to show how to use the COMMIT fra
 
 # Table of content
 
-* [Home](Home)
-* [Installation](Installation)
+* [[Home]]
+* []Installation]]
 * Tutorials
-  * [Getting started](Getting-started)
-  * [COMMIT vs LiFE](COMMIT-vs-LIFE)
-  * [Advanced solvers](Advanced-solvers)
+  * [[Getting-started]]
+  * [[Importance-of-the-forward-model]]
+  * [Advanced-solvers]
 * Additional information
-  * [Conventions](Conventions)
-  * [Custom forward models](Custom-forward-models)
+  * [[Conventions]]
+  * [[Custom-forward-models]]
   * [How to "debug" your data](How-to-debug-your-data)
   * [Frequently asked questions (FAQ)](Frequently-asked-questions)
