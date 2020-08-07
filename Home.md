@@ -8,7 +8,7 @@ This wiki contains a series of tutorials/demos to show how to use the COMMIT fra
   * [[Getting started]]
   * [[Importance of the forward model]]
   * [[Advanced solvers]]
-* [How to cite COMMIT](References)
+* [[References]]
 * Additional information
   * [[Conventions]]
   * [[Custom forward models]]
