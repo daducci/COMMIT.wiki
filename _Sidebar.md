@@ -4,6 +4,7 @@
   * [[Getting started]]
   * [[Importance of the forward model]]
   * [[Advanced solvers]]
+* [How to cite COMMIT](References)
 * Additional information
   * [[Conventions]]
   * [[Custom forward models]]
