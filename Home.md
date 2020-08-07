@@ -3,11 +3,11 @@ This wiki contains a series of tutorials/demos to show how to use the COMMIT fra
 # Table of content
 
 * [[Home]]
-* []Installation]]
+* [[Installation]]
 * Tutorials
-  * [[Getting-started]]
+  * [[Getting started]]
   * [[Importance-of-the-forward-model]]
-  * [Advanced-solvers]
+  * [[Advanced-solvers]]
 * Additional information
   * [[Conventions]]
   * [[Custom-forward-models]]
