@@ -79,6 +79,7 @@ The output should look like this:
 ```
 
 Please note that, in this particular example, in order to have all the data in the same reference system we had to apply a translation of half voxel to the fibers, as can be noticed in the following figure:
+
 ![Shift in the data](images/demo01_streamline_shift.jpg)
 
 # Load the diffusion data
@@ -93,9 +94,7 @@ amico.util.fsl2scheme( 'bvals.txt', 'bvecs.txt', 'DWI.scheme' )
 Now, load the data (see [our conventions](Conventions#folder-structure) on the folder structure):
 
 ```python
-STUDY_path   = '.'
-SUBJECT_path = '.'
-mit = commit.Evaluation( STUDY_path, SUBJECT_path )
+mit = commit.Evaluation( '.', '.' )
 mit.load_data( 'DWI.nii.gz', 'DWI.scheme' )
 ```
 
@@ -201,7 +200,7 @@ NB: the *number of threads* is automatically set to the maximum number found in 
 To fit the model (`Stick-Zeppelin-Ball` in this case) to the data, simply run:
 
 ```python
-mit.fit( tol_fun = 1e-3, max_iter = 1000 )
+mit.fit( tol_fun=1e-3, max_iter=1000 )
 ```
 
 The optimization progress is displayed by default:
@@ -213,7 +212,6 @@ The optimization progress is displayed by default:
    1  |  2.8824892e+05  0.0000000e+00  |  2.8824892e+05  4.0306793e+05  1.3983328e+00  |  5.4057490e+01  1.0000000e+00
    2  |  2.3378806e+05  0.0000000e+00  |  2.3378806e+05  5.4460861e+04  2.3294972e-01  |  1.6251658e+01  2.6647239e-01
    3  |  1.9746841e+05  0.0000000e+00  |  1.9746841e+05  3.6319650e+04  1.8392638e-01  |  1.4524881e+01  2.0469624e-01
-...
 ...
 ...
  138  |  1.0231110e+04  0.0000000e+00  |  1.0231110e+04  1.0601612e+01  1.0362132e-03  |  1.5289716e+00  4.1011283e-03
@@ -251,11 +249,27 @@ As shown in the output, the results are saved in the folder `Results_StickZeppel
    [ 1.4 seconds ]
 ```
 
-The streamline weights estimated by COMMIT, i.e., one coefficient for each streamline in the input tractogram `demo01_fibers.tck`, can be found in the file `streamline_weights.txt`.
+The streamline weights estimated by COMMIT, i.e., one coefficient for each streamline in the input tractogram `demo01_fibers.tck`, can be found in the file `streamline_weights.txt`:
+
+```
+0.00000e+00
+0.00000e+00
+0.00000e+00
+0.00000e+00
+1.47401e-03
+3.36807e-03
+2.32047e-03
+1.02605e-05
+8.35506e-06
+0.00000e+00
+...
+...
+```
+
 If you need the estimated coefficients for all the compartments, you can access these values with:
 ```python
 x_ic, x_ec, x_iso = mit.get_coeffs()
-print( x_ic.size ) # this will show there are 283522 coefficients (one per streamline)
+print( x_ic.size ) # this shows there are 283522 streamline coefficients (one for each)
 ```
 
 The following figure shows the **density of the tracts** [(Calamante et al., NeuroImage, 2010)](http://www.sciencedirect.com/science/article/pii/S1053811910009766) of the original tractogram (left) and of its optimized version (right):
