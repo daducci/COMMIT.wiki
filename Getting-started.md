@@ -2,14 +2,14 @@ This tutorial illustrates the basics for using the COMMIT framework to **evaluat
 
 # Download data
 
-Download and extract the **example dataset** from the following [ZIP archive](files/demo01_data.zip), which contains the following files:
+**Download and extract the example dataset** from the following [ZIP archive](files/demo01_data.zip), which contains the following files:
 
 - `DWI.nii.gz`: a diffusion MRI dataset with 100 measurements distributed on 2 shells, respectively at b=700 s/mm^2 and b=2000 s/mm^2;
 - `bvals.txt` and `bvecs.txt`: its corresponding acquisition scheme;
 - `peaks.nii.gz`: main diffusion orientations estimated with CSD;
 - `WM.nii.gz`: white-matter mask extracted from an anatomical T1-weighted image.
 
-Also, download the precomputed tractogram from [here](files/demo01_fibers.tck) and put it in the same folder of the extracted data.
+Also, **download the precomputed tractogram** from [here](files/demo01_fibers.tck) and put it in the same folder of the extracted data.
 The file `demo01_fibers.tck` contains about 280K fibers estimated using a streamline-based algorithm.
 
 # Intitial setup
