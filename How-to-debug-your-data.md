@@ -1,10 +1,10 @@
-This tool allows one to display in a common 3D space all the objects used by COMMIT (DWI data, streamlines etc...) in order to **spot possible incosistencies between the conventions** of COMMIT and the software that generated the data, e.g. flip in some axes in the DWI data or in the peaks, spatial shift of the streamlines, whether the affine transformation was already applied to the data etc.
+This tool allows one to display in a common 3D space all the objects used by COMMIT (DWI data, streamlines etc...) in order to **spot possible inconsistencies between the conventions** of COMMIT and the software that generated the data, e.g. flip in some axes in the DWI data or in the peaks, spatial shift of the streamlines, whether the affine transformation was already applied to the data etc.
 
 **NB**: please note that this tool is very rudimental and is released only for debugging purposes.
 
 ![Application screenshot](images/COMMIT_debugger.jpg)
 
-# Synopsis
+## Synopsis
 
 ```bash
 COMMIT_debugger \
@@ -23,7 +23,7 @@ COMMIT_debugger \
 
 A **dropdown menu** will appear with right-click of the mouse.
 
-# Install dependencies
+## Install dependencies
 
 You need to install the following libraries:
 
@@ -34,7 +34,7 @@ You need to install the following libraries:
 
 Please follow the corresponding documentation to install these libraries on your platform. Our code was successfully tested on Linux (Ubuntu 14.04) and OSX (10.9 up to 10.15) systems.
 
-## OSX with homebrew
+### OSX with homebrew
 
 If your're using [homebrew](https://brew.sh), then the following should work:
 
@@ -47,11 +47,11 @@ brew install niftilib
 
 The `OpenGL` and `GLUT` libraries are already provided by the operating system.
 
-## UBUNTU with apt-get
+### UBUNTU with apt-get
 
 To be done...
 
-# Compile, build and install
+## Compile, build and install
 
 Open the terminal and type:
 
