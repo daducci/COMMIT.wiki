@@ -1,6 +1,6 @@
 This tutorial illustrates the basics for using the COMMIT framework to **evaluate the evidence of a tractogram**.
 
-# Download data
+## Download data
 
 **Download and extract the example dataset** from the following [ZIP archive](files/demo01_data.zip), which contains the following files:
 
@@ -12,7 +12,7 @@ This tutorial illustrates the basics for using the COMMIT framework to **evaluat
 Also, **download the precomputed tractogram** from [here](files/demo01_fibers.tck) and put it in the same folder of the extracted data, e.g. `demo01_data`.
 The file `demo01_fibers.tck` contains about 280K fibers estimated using a streamline-based algorithm.
 
-# Initial setup
+## Initial setup
 
 Open the *Python interpreter* and go to the folder obtained after extracting the ZIP archive, e.g. `demo01_data`. 
 This step precomputes the *rotation matrices* used internally by COMMIT to *create the lookup table* for the response functions:
@@ -22,7 +22,7 @@ import commit
 commit.core.setup()
 ```
 
-# Import the tractogram
+## Import the tractogram
 
 Now, run the following commands:
 
@@ -83,7 +83,7 @@ Please note that, in this particular example, in order to have all the data in t
 
 ![Shift in the data](images/demo01_streamline_shift.jpg)
 
-# Load the diffusion data
+## Load the diffusion data
 
 First, we need to convert the *bvals/bvecs pair* to a *single scheme file*, using the  `fsl2scheme` function of AMICO:
 
@@ -118,7 +118,7 @@ The output should be something like:
    [ 0.1 seconds ]
 ```
 
-# Set the forward model
+## Set the forward model
 
 For this example we made use of the `Stick-Zeppelin-Ball` model described in [(Panagiotaki et al., NeuroImage, 2012)](http://www.sciencedirect.com/science/article/pii/S1053811911011566):
 
@@ -153,7 +153,7 @@ and the output should look like:
    [ 1.0 seconds ]
 ```
 
-# Load the sparse data-structure
+## Load the sparse data-structure
 
 Load in memory the sparse data-structure previously created with `trk2dictionary.run()`:
 
@@ -172,7 +172,7 @@ The output should show that around 280K fibers have been loaded, in addition to 
    [ 3.0 seconds ]
 ```
 
-# Build the linear operator A
+## Build the linear operator A
 
 Now it's time to build the linear operator **A** which computes the matrix-vector multiplications for solving the linear system. This operator uses information from the segments loaded in the previous step and the lookup tables for the response functions; it also splits the workload to different threads (if possible) during the multiplications. To this aim, run the following commands:
 
@@ -196,7 +196,7 @@ The output should be  similar to this:
 
 NB: the *number of threads* is automatically set to the maximum number found in the system (4 in this example), but this value can be manually set, e.g., `mit.set_threads( 1 )`.
 
-# Fit the model to the data
+## Fit the model to the data
 
 To fit the model (`Stick-Zeppelin-Ball` in this case) to the data, simply run:
 
@@ -225,7 +225,7 @@ The optimization progress is displayed by default:
 
 where the columns report, among other information, the *iteration number*, the current *cost function* and its *relative change* between two consecutive iterations.
 
-# Storing the results
+## Storing the results
 
 The *estimated streamline weights*, e.g., `streamline_weights.txt`, and the voxelwise output maps, e.g., `fit_RMSE.nii.gz`, can be stored to files as follows:
 
