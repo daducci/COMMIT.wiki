@@ -6,7 +6,7 @@ where $A$ is the COMMIT dictionary, $n$ is defined in such a way that the produc
 
 *Note*: before exploring this tutorial, you should follow the [Getting Started](Getting-started) tutorial.
 
-# Download and unpack the data
+## Download and unpack the data
 
 Download and extract the **example dataset** from the following [ZIP archive](http://hardi.epfl.ch/static/data/COMMIT_demos/LausanneTwoShell.zip), which contains the following files:
 
@@ -23,7 +23,7 @@ path_to_the_directory_with_the_unzipped_archive = '.' # edit this
 cd path_to_the_directory_with_the_unzipped_archive
 ```
 
-# Load the usual COMMIT structure
+## Load the usual COMMIT structure
 
 ```python
 from commit import trk2dictionary
@@ -57,7 +57,7 @@ mit.set_threads()
 mit.build_operator()
 ```
 
-# Perform clustering of the streamlines
+## Perform clustering of the streamlines
 
 You will need `dipy`, which is among the requirements of COMMIT, hence there should be no problem.
 
@@ -80,7 +80,7 @@ structureIC = np.array([np.array(c.indices) for c in clusters])
 weightsIC   = np.array([1.0/np.sqrt(len(c)) for c in structureIC])
 ```
 
-# Define the regularisation term
+## Define the regularisation term
 Each compartment must be regularised separately. The user can choose among the following penalties:
 
 - $\sum_{g\in G}w_g\|x_g\|_k$ : `commit.solvers.group_sparsity` with $k\in \{2, \infty\}$ (only for IC compartment)
@@ -114,7 +114,7 @@ The regularisation parameters are specified within the lambdas field. Again, do 
 lambdas = [10.,10.,10.]
 ```
 
-# Call the constructor of the data structure
+## Call the constructor of the data structure
 
 ```python
 regterm = commit.solvers.init_regularisation(
@@ -126,13 +126,13 @@ regterm = commit.solvers.init_regularisation(
     lambdas     = lambdas)
 ```
 
-# Call the fit function to perform the optimisation
+## Call the fit function to perform the optimisation
 
 ```python
 mit.fit(regularisation=regterm, max_iter=1000)
 ```
 
-# Save the results
+## Save the results
 
 ```python
 mit.save_results(path_suffix='_AdvancedSolvers')
