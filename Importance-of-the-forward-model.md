@@ -1,15 +1,15 @@
 In this example, we show the **importance of using adequate multi-compartment models** to be able to effectively evaluate the evidence of a tractogram, i.e. set of fiber tracts. For more information, please refer to the following abstract (#3148):
 
 > **On evaluating the accuracy and biological plausibility of diffusion MRI tractograms**  
-> *David Romascano, Alessandro Dal Palú, Jean-Philippe Thiran, and Alessandro Daducci*  
+> *David Romascano, Alessandro Dal Palú, Jean-Philippe Thiran, and Alessandro Daducci*  
 > Proc. of *International Society for Magnetic Resonance in Medicine (ISMRM)*, 2015
 
-To this aim, we evaluate the performance of the the *LiFE* model that was recently described in [(Pestilli et al, Nat Methods, Sep 2014)](http://www.nature.com/nmeth/journal/v11/n10/abs/nmeth.3098.html) on STN96 data from the original publication. To model the diffusion MR signal in each voxel, **LiFE considers only contributions arising from the tracts** crossing a particular voxel (i.e. restricted diffusion). Notably, *LiFE* does not consider the extra-cellular space around the fibers (i.e. hindered diffusion) and all the partial volume that can occur with gray matter and CSF. On the other hand, *COMMIT* can account for all possible compartments that contribute to the signal in a voxel.
+To this aim, we evaluate the performance of the *LiFE* model that was recently described in [(Pestilli et al, Nat Methods, Sep 2014)](http://www.nature.com/nmeth/journal/v11/n10/abs/nmeth.3098.html) on STN96 data from the original publication. To model the diffusion MR signal in each voxel, **LiFE considers only contributions arising from the tracts** crossing a particular voxel (i.e. restricted diffusion). Notably, *LiFE* does not consider the extra-cellular space around the fibers (i.e. hindered diffusion) and all the partial volume that can occur with gray matter and CSF. On the other hand, *COMMIT* can account for all possible compartments that contribute to the signal in a voxel.
 
 As a matter of fact, *LiFE* can be considered a **special case** of our *COMMIT* framework
  [(Daducci et al, IEEE Trans Med Imaging, Aug 2014)](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=6884830); in fact, it corresponds to the preliminary formulation we had proposed in [(Daducci et al, ISBI, Apr 2013)](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=6556527). Hence, the *COMMIT* framework can be used to evaluate both approaches.
  
-# Download the data
+## Download the data
 
 1. Create the folder `STN96/scan1` in your data directory.
 
@@ -26,7 +26,7 @@ As a matter of fact, *LiFE* can be considered a **special case** of our *COMMIT*
 
 5. Unzip the file content into the `STN96/scan1` folder in your data directory.
 
-# Convert the tracts to the internal data structure
+## Convert the tracts to the internal data structure
 
 Use the module `commit.trk2dictionary` to convert the tracts contained in the file `STN96/scan1/Tracking/PROB/fibers.trk` to the internal sparse data structure used by the COMMIT framework. In the Python shell run:
 
@@ -41,9 +41,9 @@ trk2dictionary.run(
 ```
 This will create the necessary data structure (`STN96/scan1/Tracking/PROB/dictionary_*`) containing all the details of the tracts.
 
-NB: the output tractogram from *MrTrix* has been already converted to the format accepted by *COMMIT*, i.e. [TrackVis format](http://www.trackvis.org/docs/?subsect=fileformat) with fiber coordinates (in mm) in image space, where the coordinate (0,0,0) corresponds to the corner of first voxel.
+NB: the output tractogram from *MrTrix* has been already converted to the format accepted by *COMMIT*, i.e. [TrackVis format](http://www.trackvis.org/docs/?subsect=fileformat) with fiber coordinates (in mm) in image space, where the coordinate (0,0,0) corresponds to the corner of the first voxel.
 
-# Process data with COMMIT
+## Process data with COMMIT
 
 Setup a *Microstructure Informed Tractography (mit)* experiment and load the data:
 
@@ -81,9 +81,9 @@ mit.fit()
 mit.save_results( 'COMMIT' )
 ```
 
-Result will be stored in `STN96/scan1/Tracking/PROB/Results_StickZeppelinBall_COMMIT/`.
+Results will be stored in `STN96/scan1/Tracking/PROB/Results_StickZeppelinBall_COMMIT/`.
 
-# Process data with LiFE
+## Process data with LiFE
 
 Setup and load the data; this time, however, we will apply the *demeaning procedure* used in *LiFE* to both data and kernels:
 
@@ -118,13 +118,13 @@ mit.fit()
 mit.save_results( 'LIFE' )
 ```
 
-Result will be stored in `STN96/scan1/Tracking/PROB/Results_StickZeppelinBall_LIFE/`.
+Results will be stored in `STN96/scan1/Tracking/PROB/Results_StickZeppelinBall_LIFE/`.
 
-# Compare the two models
+## Compare the two models
 
 Let's first analyze the performance of the two approaches in the **native space in which the two models perform the fitting**. In fact, *LiFE* does not fit the model to the acquired diffusion MR signal, but rather to the signal after removing the mean value in each voxel, i.e. demeaned signal.
 
-It is important to note that as the two models actually work in different spaces (different values), a normalization of the error metrics is required in order to compare their accuracy in explaining the measured diffusion MR data. To this aim, we use the *Normalized RMSE (NRMSE)* as quality measure. Please note that the normalization constant used in each voxel quantifies the magnitude of the data in that voxel, hence the values are expressed as *percentage error* with respect to the actual measurements considered in the voxel, i.e. measured diffusion MR signal for *COMMIT* and demeaned signal for *LiFE*.
+It is important to note that as the two models actually work in different spaces (different values), a normalization of the error metrics is required in order to compare their accuracy in explaining the measured diffusion MR data. To this aim, we use the *Normalized RMSE (NRMSE)* as a quality measure. Please note that the normalization constant used in each voxel quantifies the magnitude of the data in that voxel, hence the values are expressed as *percentage error* with respect to the actual measurements considered in the voxel, i.e. measured diffusion MR signal for *COMMIT* and demeaned signal for *LiFE*.
 
 We then load the *NRMSE* fit error of the two models, as follows:
 
@@ -222,7 +222,7 @@ pylab.title( 'Error scatterplot' )
 
 As we can see, in all voxels the *COMMIT* model **always explains the data much better** than the *LiFE* model.
 
-# Compare the two models (continued)
+## Compare the two models (continued)
 
 One might also want to **evaluate how well both models explain the measured diffusion MRI signal** acquired with the scanner.
 To this end, we need to *add back the mean* to the data used by the *LiFE* model and utilize the previously estimated fiber weights. By doing this we can directly compare the two models with respect to the same common quantity, i.e. the acquired diffusion MRI signal.
@@ -310,4 +310,4 @@ pylab.title( 'Error scatterplot' )
 
 ![Scatterplot comparison LiFE vs COMMIT](images/demo02_Fig8.png)
 
-As we can see, the results essentially lead to the the same results, as previously highlighted using the *NRMSE* metric, de facto showing the **superiority of the *COMMIT* model in explaining the measured diffusion MRI signal** with respect to *LiFE*.
+As we can see, the results essentially lead to the same results, as previously highlighted using the *NRMSE* metric, de facto showing the **superiority of the *COMMIT* model in explaining the measured diffusion MRI signal** with respect to *LiFE*.
