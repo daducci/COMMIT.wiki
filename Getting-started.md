@@ -14,6 +14,7 @@ The file `demo01_fibers.tck` contains about 280K fibers estimated using a stream
 
 # Initial setup
 
+Open the *Python interpreter* and go to the folder obtained after extracting the ZIP archive, e.g. `demo01_data`. 
 This step precomputes the *rotation matrices* used internally by COMMIT to *create the lookup table* for the response functions:
 
 ```python
@@ -23,7 +24,7 @@ commit.core.setup()
 
 # Import the tractogram
 
-Open the *Python interpreter* and go to the folder obtained after extracting the ZIP archive, e.g. `demo01_data`. Then run the following commands:
+Now, run the following commands:
 
 ```python
 from commit import trk2dictionary
