@@ -9,10 +9,10 @@ This tutorial illustrates the basics for using the COMMIT framework to **evaluat
 - `peaks.nii.gz`: main diffusion orientations estimated with CSD;
 - `WM.nii.gz`: white-matter mask extracted from an anatomical T1-weighted image.
 
-Also, **download the precomputed tractogram** from [here](files/demo01_fibers.tck) and put it in the same folder of the extracted data.
+Also, **download the precomputed tractogram** from [here](files/demo01_fibers.tck) and put it in the same folder of the extracted data, e.g. `demo01_data`.
 The file `demo01_fibers.tck` contains about 280K fibers estimated using a streamline-based algorithm.
 
-# Intitial setup
+# Initial setup
 
 This step precomputes the *rotation matrices* used internally by COMMIT to *create the lookup table* for the response functions:
 
@@ -23,7 +23,7 @@ commit.core.setup()
 
 # Import the tractogram
 
-Open the *Python interpreter* and go to the `LausanneTwoShells` obtained after extarcting the ZIP archive. Then run the following commands:
+Open the *Python interpreter* and go to the folder obtained after extracting the ZIP archive, e.g. `demo01_data`. Then run the following commands:
 
 ```python
 from commit import trk2dictionary
