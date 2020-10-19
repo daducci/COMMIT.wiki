@@ -2,7 +2,7 @@ This wiki contains a series of tutorials/demos to show how to use the COMMIT fra
 
 For questions, request assistance, suggest enhancements or new ideas as well as for reporting bugs, please open a *ticket* in the [issue tracker](https://github.com/daducci/COMMIT/issues).
 
-# Table of content
+## Table of content
 
 * [[Home]]
 * [[Installation]]
