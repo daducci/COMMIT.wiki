@@ -4,9 +4,9 @@ COMMIT is written in [Python](https://www.python.org/) and requires Python 3; ve
 - [NiBabel](https://nipy.org/nibabel/) to read/write neuroimaging file formats;
 - [Cython](http://cython.org/) to compile parts of the code.
 
-The following installation procedures will install all these required libraries. In case of problems with a package, please refer to the corresponding website or write us for assistance.
+The following installation procedures will install all these required libraries. In case of problems with a package, please refer to the corresponding website or write to us for assistance.
 
-# Install from PYPI
+## Install from PYPI
 
 Open the system shell and run:
 
@@ -16,15 +16,15 @@ pip install dmri-commit
 
 This will download and install COMMIT from the [Python Package Index](https://pypi.org).
 
-## Import from sources
+### Import from sources
 
-To be sure of having the lastest updates, download the source code from this repository, open the system shell and go to the folder where you downloaded this repository, and run:
+To be sure of having the latest updates, download the source code from this repository, open the system shell and go to the folder where you downloaded this repository, and run:
 
 ```bash
 pip install .
 ```
 
-# Import COMMIT
+## Import COMMIT
 
 COMMIT is now available in your Python interpreter and can be imported as usual:
 
@@ -32,7 +32,7 @@ COMMIT is now available in your Python interpreter and can be imported as usual:
 import commit
 ```
 
-# Uninstall COMMIT
+## Uninstall COMMIT
 
 Open the system shell and run:
 
@@ -40,7 +40,7 @@ Open the system shell and run:
 pip uninstall dmri-commit
 ```
 
-# Notes
+## Notes
 
 1. In order to use COMMIT, it is only necessary to install the Python code; no additional modules (e.g. SPAMS and NODDI) are required.
 
