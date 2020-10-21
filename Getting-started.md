@@ -227,7 +227,7 @@ where the columns report, among other information, the *iteration number*, the c
 
 ## Storing the results
 
-The *estimated streamline weights*, e.g., `streamline_weights.txt`, and the voxelwise output maps, e.g., `fit_RMSE.nii.gz`, can be stored to files as follows:
+The *estimated streamline weights*, i.e., `streamline_weights.txt`, and the voxelwise output maps, i.e., `fit_RMSE.nii.gz`, can be stored to files as follows:
 
 ```python
 mit.save_results()
