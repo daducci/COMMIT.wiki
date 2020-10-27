@@ -13,16 +13,19 @@ Then, **download and extract into the same folder** the files contained in the f
 - `IASF.scheme`: the corresponding scheme to use such map in COMMIT;
 - `GM_1x1x1.nii.gz`: parcellation of the gray matter for deifining the bundles of interest.
 
+After downloading all the data, the **content of the folder** should look like this:
+
+![files](images/demo03_files.png)
+
 **NB:** in this tutorial we will make use of the [MRtrix](https://www.mrtrix.org) toolbox for several key operations to prepare the data for COMMIT. However, one could also use his/her preferred software to achieve the same functionalities.
 
 ## Initial setup
 
-Open the *Python interpreter* and go to the folder obtained after extracting the ZIP archive, e.g. `demo01_data`, and import some *required libraries*:
+Open the *Python interpreter* and go to the folder obtained after extracting the ZIP archive, e.g. `demo01_data`, and import the following *required libraries*:
 
 ```python
 import numpy as np
 import os
-import matplotlib.pyplot as plt
 import commit
 from commit import trk2dictionary
 ```
@@ -30,7 +33,7 @@ from commit import trk2dictionary
 
 ## Group the streamlines in bundles
 
-First, we extract the *connecting streamlines*, i.e. those that do connect two valid gray-matter ROIs as defined in the file `GM_1x1x1.nii.gz` and, then, we re-organize them as continuous groups in the resulting tractogram:
+First, we extract the *connecting streamlines*, i.e. those that do connect two valid gray-matter ROIs as defined in the file `GM_1x1x1.nii.gz` and, then, we re-organize them as contiguous groups in the resulting tractogram:
 
 ```python
 os.system( 'tck2connectome -force -assignment_radial_search 2 -out_assignments fibers_assignment.txt demo01_fibers.tck GM_1x1x1.nii.gz connectome.csv' )
@@ -88,14 +91,17 @@ mit.build_operator()
 # perform the fit
 mit.fit( tol_fun=1e-3, max_iter=1000 )
 mit.save_results( path_suffix="_COMMIT1" )
+```
 
-# save the estimated coefficients to pass them to COMMIT2
+We save the streamline contributions estimated by COMMIT for later use in COMMIT2:
+
+```python
 x_nnls = mit.x.copy()
 ```
 
 ## Preparing the anatomical prior on bundles
 
-First, retrieve the *number of streamlines* in each bundle:
+First, we retrieve the *number of streamlines* present in each bundle from the connectome previously calculated, i.e. `connectome.csv`:
 
 ```python
 C = np.loadtxt( 'connectome.csv', delimiter=',' )
@@ -134,7 +140,7 @@ regularisation = commit.solvers.init_regularisation(
 
 ## Evaluation with the new COMMIT2
 
-Now, fit the streamlines to the IASF map using COMMIT2 (i.e. COMMIT with bundle regularization):
+We can now fit the streamlines to the IASF map using COMMIT2 (i.e. COMMIT with bundle regularization):
 
 ```python
 mit.fit( tol_fun=1e-4, max_iter=1000, regularisation=regularisation )
@@ -147,7 +153,7 @@ The following figure shows the (binary) connectomes corresponding to the *raw in
 
 ![maps](images/demo03_Fig01.png)
 
-As we can see, the connectomes are sparser with COMMIT and COMMIT2, and the the network density (conputed with the [brain connectivity toolbox](https://sites.google.com/site/bctnet/) is 0.66, 0.48 and 0.33, respectively.
+As we can see, the connectomes are sparser with COMMIT and COMMIT2, as indeed the network density (computed with the [brain connectivity toolbox](https://sites.google.com/site/bctnet/)) is 0.66, 0.48 and 0.33, respectively.
 
 However, despite sparser, the streamlines that were kept by COMMIT/COMMIT2 explain equally well the reference IASF map, as show in the following figure:
 
