@@ -95,7 +95,7 @@ mit.set_threads()
 mit.build_operator()
 
 # perform the fit
-mit.fit( tol_fun=1e-3, max_iter=1000 )
+mit.fit( tol_fun=1e-3, max_iter=1000, verbose=0 )
 mit.save_results( path_suffix="_COMMIT1" )
 ```
 
@@ -149,7 +149,7 @@ regularisation = commit.solvers.init_regularisation(
 We can now fit the streamlines to the IASF map using COMMIT2 (i.e. COMMIT with bundle regularization):
 
 ```python
-mit.fit( tol_fun=1e-4, max_iter=1000, regularisation=regularisation )
+mit.fit( tol_fun=1e-4, max_iter=1000, regularisation=regularisation, verbose=0 )
 mit.save_results( path_suffix="_COMMIT2" )
 ```
 
