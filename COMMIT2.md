@@ -21,7 +21,7 @@ After downloading all the data, the **content of the folder** should look like t
 
 ## Initial setup
 
-Open the *Python interpreter* and go to the folder obtained after extracting the ZIP archive, e.g. `demo01_data`, and import the following *required libraries*:
+Open the *Python interpreter* and go to the folder containing all the files and import the following *required libraries*:
 
 ```python
 import numpy as np
