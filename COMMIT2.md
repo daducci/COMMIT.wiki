@@ -36,7 +36,7 @@ from commit import trk2dictionary
 First, we calculate the *connectome* corresponding to the input tractogram, i.e. `demo01_fibers.tck`:
 
 ```python
-os.system( 'tck2connectome -force -assignment_radial_search 2 -out_assignments fibers_assignment.txt demo01_fibers.tck GM_1x1x1.nii.gz connectome.csv' )
+os.system( 'tck2connectome -force -nthreads 0 -assignment_radial_search 2 -out_assignments fibers_assignment.txt demo01_fibers.tck GM_1x1x1.nii.gz connectome.csv' )
 ```
 
 **NB:** depending on the specific version of MRtrix installed on your computer, the connectome in the file `connectome.csv` can be stored using a *comma* or a *space* as delimiter. In the following code, please adapt the `delimiter` parameter accordingly.
@@ -46,10 +46,10 @@ Then, using this information, we can extract from the tractogram only the *conne
 ```python
 if not os.path.isdir( 'bundles' ) :
     os.mkdir( 'bundles' )
-os.system( 'connectome2tck -force -exclusive -files per_edge -keep_self demo01_fibers.tck fibers_assignment.txt bundles/bundle_' )
+os.system( 'connectome2tck -force -nthreads 0 -exclusive -files per_edge -keep_self demo01_fibers.tck fibers_assignment.txt bundles/bundle_' )
 
 C = np.loadtxt( 'connectome.csv', delimiter=',' ) # NB: change 'delimiter' to suits your needs
-CMD = 'tckedit -force'
+CMD = 'tckedit -force -nthreads 0'
 for i in range(C.shape[0]):
     for j in range(i,C.shape[0]):
         if C[i,j] > 0 :
