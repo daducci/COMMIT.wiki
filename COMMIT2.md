@@ -149,7 +149,7 @@ regularisation = commit.solvers.init_regularisation(
 We can now fit the streamlines to the IASF map using COMMIT2 (i.e. COMMIT with bundle regularization):
 
 ```python
-mit.fit( tol_fun=1e-4, max_iter=1000, regularisation=regularisation, verbose=0 )
+mit.fit( tol_fun=1e-3, max_iter=1000, regularisation=regularisation, verbose=0 )
 mit.save_results( path_suffix="_COMMIT2" )
 ```
 
@@ -159,7 +159,7 @@ The following figure shows the (binary) connectomes corresponding to the *raw in
 
 ![maps](images/demo03_Fig01.png)
 
-As we can see, the connectomes are sparser with COMMIT and COMMIT2, as indeed the network density (computed with the [brain connectivity toolbox](https://sites.google.com/site/bctnet/)) is 0.66, 0.48 and 0.33, respectively.
+As we can see, the connectomes are sparser with COMMIT and COMMIT2, as indeed the network density (computed with the [brain connectivity toolbox](https://sites.google.com/site/bctnet/)) is 0.66, 0.48 and 0.36, respectively.
 
 However, despite sparser, the streamlines that were kept by COMMIT/COMMIT2 explain equally well the reference IASF map, as show in the following figure:
 
