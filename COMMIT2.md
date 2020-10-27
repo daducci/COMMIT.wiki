@@ -1,0 +1,155 @@
+This tutorial illustrates the basics to begin using COMMIT2.
+
+## Download data
+
+This tutorial uses the same dataset as the [Getting Started](Getting-started) tutorial:
+
+- [MRI data](files/demo01_data.zip)
+- [tractogram](files/demo01_fibers.tck)
+
+Then, **download and extract into the same folder** the files contained in the following [ZIP archive](files/demo03_data.zip):
+
+- `IASF.nii.gz`: the intra-axonal signal fraction map estimated with NODDI (other models could be used instead);
+- `IASF.scheme`: the corresponding scheme to use such map in COMMIT;
+- `GM_1x1x1.nii.gz`: parcellation of the gray matter for deifining the bundles of interest.
+
+**NB:** in this tutorial we will make use of the [MRtrix](https://www.mrtrix.org) toolbox for several key operations to prepare the data for COMMIT. However, one could also use his/her preferred software to achieve the same functionalities.
+
+## Initial setup
+
+Open the *Python interpreter* and go to the folder obtained after extracting the ZIP archive, e.g. `demo01_data`, and import some *required libraries*:
+
+```python
+import numpy as np
+import os
+import matplotlib.pyplot as plt
+import commit
+from commit import trk2dictionary
+```
+
+
+## Group the streamlines in bundles
+
+First, we extract the *connecting streamlines*, i.e. those that do connect two valid gray-matter ROIs as defined in the file `GM_1x1x1.nii.gz` and, then, we re-organize them as continuous groups in the resulting tractogram:
+
+```python
+os.system( 'tck2connectome -force -assignment_radial_search 2 -out_assignments fibers_assignment.txt demo01_fibers.tck GM_1x1x1.nii.gz connectome.csv' )
+
+if not os.path.isdir( 'bundles' ) :
+    os.mkdir( 'bundles' )
+os.system( 'connectome2tck -force -exclusive -files per_edge -keep_self demo01_fibers.tck fibers_assignment.txt bundles/bundle_' )
+
+C = np.loadtxt( 'connectome.csv', delimiter=',' )
+CMD = 'tckedit -force'
+for i in range(C.shape[0]):
+    for j in range(i,C.shape[0]):
+        if C[i,j] > 0 :
+            CMD += ' bundles/bundle_%d-%d.tck' %(i+1,j+1)
+os.system( CMD + ' demo01_fibers_connecting.tck' )
+
+```
+
+## Import the tractogram
+
+Import the tractogram just created into COMMIT:
+
+```python
+commit.core.setup()
+
+trk2dictionary.run(
+    filename_tractogram = 'demo01_fibers_connecting.tck',
+    filename_mask       = 'WM.nii.gz',
+    fiber_shift         = 0.5
+)
+```
+
+## Initial evaluation with standard COMMIT
+
+COMMIT2 requires an *initial guess* for the relative importance of each bundle, in order to consider each bundle equally regardless of its cardinality (see Eq. 6 in the correspoding pubblication [here](References#a-new-method-for-accurate-in-vivo-mapping-of-human-brain-connections-using-microstructural-and-anatomical-information)). This is required to not penalize small bundles just because they are small or favour big ones because they are big. We can get such an initial guess by running the standard COMMIT:
+
+```python
+# load the data
+mit = commit.Evaluation( '.', '.' )
+mit.set_config( 'doNormalizeSignal', False )
+mit.set_config( 'doNormalizeKernels', True )
+mit.load_data( 'IASF.nii.gz', 'IASF.scheme' )
+
+# set the simplistic model that fits the streamlines to the IASF map
+mit.set_model( 'VolumeFractions' )
+mit.model.set( hasISO=False )
+mit.generate_kernels( regenerate=True )
+mit.load_kernels()
+
+# create the sparse data structures to handle the matrix A
+mit.load_dictionary( 'COMMIT' )
+mit.set_threads()
+mit.build_operator()
+
+# perform the fit
+mit.fit( tol_fun=1e-3, max_iter=1000 )
+mit.save_results( path_suffix="_COMMIT1" )
+
+# save the estimated coefficients to pass them to COMMIT2
+x_nnls = mit.x.copy()
+```
+
+## Preparing the anatomical prior on bundles
+
+First, retrieve the *number of streamlines* in each bundle:
+
+```python
+C = np.loadtxt( 'connectome.csv', delimiter=',' )
+group_size = C[C>0].astype(np.int32)
+```
+
+With this information, we create an array with the *indices of the streamlines* composing each bundle:
+
+```python
+tmp = np.insert( np.cumsum(group_size), 0 , 0)
+group_idx = np.array( [np.arange(tmp[i],tmp[i+1]) for i in range(len(tmp)-1)] )
+```
+
+Now, we compute the *individual weight for each bundle* in order to penalizes all groups of streamlines in the same manner regardless of their cardinality, i.e. Eq. 6:
+
+```python
+group_w = np.empty_like( group_size, dtype=np.float64 )
+for k in range(group_size.size) :
+    group_w[k] = np.sqrt(group_size[k]) / ( np.linalg.norm(x_nnls[group_idx[k]]) + 1e-12 )
+```
+
+Finally, we create the *regularization term* implementing the anatomical prior that axons are organized in bundles. Please recall that this requires a regularization parameter lambda to be defined, i.e. `reg_lambda`:
+
+```python
+reg_lambda = 1e-5 # change to suit your needs
+
+regularisation = commit.solvers.init_regularisation(
+    mit,
+    regnorms    = [commit.solvers.group_sparsity, commit.solvers.non_negative, commit.solvers.non_negative],
+    structureIC = group_idx,
+    weightsIC   = group_w,
+    group_norm  = 2,
+    lambdas     = [reg_lambda, 0.0, 0.0]
+)
+```
+
+## Evaluation with the new COMMIT2
+
+Now, fit the streamlines to the IASF map using COMMIT2 (i.e. COMMIT with bundle regularization):
+
+```python
+mit.fit( tol_fun=1e-4, max_iter=1000, regularisation=regularisation )
+mit.save_results( path_suffix="_COMMIT2" )
+```
+
+## Comparison between COMMIT and COMMIT2
+
+The following figure shows the (binary) connectomes corresponding to the *raw input tractogram* (left) as well as after the filtering with *COMMIT* (center) and *COMMIT2* (right):
+
+![maps](images/demo03_Fig01.png)
+
+As we can see, the connectomes are sparser with COMMIT and COMMIT2, and the the network density (conputed with the [brain connectivity toolbox](https://sites.google.com/site/bctnet/) is 0.66, 0.48 and 0.33, respectively.
+
+However, despite sparser, the streamlines that were kept by COMMIT/COMMIT2 explain equally well the reference IASF map, as show in the following figure:
+
+![connectomes](images/demo03_Fig02.png)
+
