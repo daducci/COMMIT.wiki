@@ -7,10 +7,8 @@ This tutorial uses the same dataset as the [Getting Started](Getting-started) tu
 - [MRI data](files/demo01_data.zip)
 - [tractogram](files/demo01_fibers.tck)
 
-Then, **download and extract into the same folder** the files contained in the following [ZIP archive](files/demo03_data.zip):
+Then, **download into the same folder** the following file:
 
-- `IASF.nii.gz`: the intra-axonal signal fraction map estimated with NODDI (other models could be used instead);
-- `IASF.scheme`: the corresponding scheme to use such map in COMMIT;
 - `GM_1x1x1.nii.gz`: parcellation of the gray matter for deifining the bundles of interest.
 
 After downloading all the data, the **content of the folder** should look like this:
@@ -77,15 +75,21 @@ trk2dictionary.run(
 COMMIT2 requires an *initial guess* for the relative importance of each bundle, in order to consider each bundle equally regardless of its cardinality (see Eq. 6 in the correspoding pubblication [here](References#a-new-method-for-accurate-in-vivo-mapping-of-human-brain-connections-using-microstructural-and-anatomical-information)). This is required to not penalize small bundles just because they are small or favour big ones because they are big. We can get such an initial guess by running the standard COMMIT:
 
 ```python
+# convert the bvals/bvecs pair to a single scheme file
+import amico
+amico.util.fsl2scheme( 'bvals.txt', 'bvecs.txt', 'DWI.scheme' )
+
 # load the data
 mit = commit.Evaluation( '.', '.' )
-mit.set_config( 'doNormalizeSignal', False )
-mit.set_config( 'doNormalizeKernels', True )
-mit.load_data( 'IASF.nii.gz', 'IASF.scheme' )
+mit.load_data( 'DWI.nii.gz', 'DWI.scheme' )
 
-# set the simplistic model that fits the streamlines to the IASF map
-mit.set_model( 'VolumeFractions' )
-mit.model.set( hasISO=False )
+# use a forward-model with 1 Stick for the streamlines and 2 Balls for all the rest
+mit.set_model( 'StickZeppelinBall' )
+d_par   = 1.7E-3             # Parallel diffusivity [mm^2/s]
+d_perps = [ ]                # Perpendicular diffusivity(s) [mm^2/s]
+d_isos  = [ 1.7E-3, 3.0E-3 ] # Isotropic diffusivity(s) [mm^2/s]
+mit.model.set( d_par, d_perps, d_isos )
+
 mit.generate_kernels( regenerate=True )
 mit.load_kernels()
 
@@ -95,11 +99,11 @@ mit.set_threads()
 mit.build_operator()
 
 # perform the fit
-mit.fit( tol_fun=1e-3, max_iter=1000, verbose=0 )
+mit.fit( tol_fun=1e-3, max_iter=1000, verbose=False )
 mit.save_results( path_suffix="_COMMIT1" )
 ```
 
-We save the streamline contributions estimated by COMMIT for later use in COMMIT2:
+Retrieve the streamline contributions estimated by COMMIT for later use in COMMIT2:
 
 ```python
 x_nnls = mit.x.copy()
@@ -111,6 +115,7 @@ First, we retrieve the *number of streamlines* present in each bundle from the c
 
 ```python
 C = np.loadtxt( 'connectome.csv', delimiter=',' )
+C = np.triu( C ) # be sure to get only the upper-triangular part of the matrix
 group_size = C[C>0].astype(np.int32)
 ```
 
@@ -132,24 +137,23 @@ for k in range(group_size.size) :
 Finally, we create the *regularization term* implementing the anatomical prior that axons are organized in bundles. Please recall that this requires a regularization parameter lambda to be defined, i.e. `reg_lambda`:
 
 ```python
-reg_lambda = 1e-5 # change to suit your needs
+reg_lambda = 5e-4 # change to suit your needs
 
-regularisation = commit.solvers.init_regularisation(
+prior_on_bundles = commit.solvers.init_regularisation(
     mit,
     regnorms    = [commit.solvers.group_sparsity, commit.solvers.non_negative, commit.solvers.non_negative],
     structureIC = group_idx,
     weightsIC   = group_w,
-    group_norm  = 2,
     lambdas     = [reg_lambda, 0.0, 0.0]
 )
 ```
 
 ## Evaluation with the new COMMIT2
 
-We can now fit the streamlines to the IASF map using COMMIT2 (i.e. COMMIT with bundle regularization):
+We can now fit the streamlines to the diffusion MRI signal using COMMIT2 (i.e. COMMIT with bundle regularization):
 
 ```python
-mit.fit( tol_fun=1e-3, max_iter=1000, regularisation=regularisation, verbose=0 )
+mit.fit( tol_fun=1e-3, max_iter=1000, regularisation=prior_on_bundles, verbose=False )
 mit.save_results( path_suffix="_COMMIT2" )
 ```
 
@@ -159,9 +163,9 @@ The following figure shows the (binary) connectomes corresponding to the *raw in
 
 ![maps](images/demo03_Fig01.png)
 
-As we can see, the connectomes are sparser with COMMIT and COMMIT2, as indeed the network density (computed with the [brain connectivity toolbox](https://sites.google.com/site/bctnet/)) is 0.66, 0.48 and 0.36, respectively.
+As we can see, the connectomes are sparser with COMMIT and COMMIT2, as indeed the network density (computed with the [brain connectivity toolbox](https://sites.google.com/site/bctnet/)) is 0.66, 0.54 and 0.35, respectively.
 
-However, despite sparser, the streamlines that were kept by COMMIT/COMMIT2 explain equally well the reference IASF map, as show in the following figure:
+However, despite sparser, the streamlines that were kept by COMMIT/COMMIT2 echibit a similar distribution (i.e., *streamline density*) and explain equally well the reference diffusion MR signal (e.g., *signal RMSE*), as show in the following figure:
 
 ![connectomes](images/demo03_Fig02.png)
 
