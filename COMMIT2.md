@@ -148,6 +148,8 @@ prior_on_bundles = commit.solvers.init_regularisation(
 )
 ```
 
+**NB:** the value for `reg_lambda` used in this example is only an empirical value for the purpose of this demo and **should not be taken as a reference** or ground truth value. This value should be adapted to your data!
+
 ## Evaluation with the new COMMIT2
 
 We can now fit the streamlines to the diffusion MRI signal using COMMIT2 (i.e. COMMIT with bundle regularization):
