@@ -9,7 +9,7 @@ This tutorial uses the same dataset as the [Getting Started](Getting-started) tu
 
 Then, **download into the same folder** the following file:
 
-- [`GM_1x1x1.nii.gz`](files/GM_1x1x1.nii.gz): parcellation of the gray matter for deifining the bundles of interest.
+- [`GM_1x1x1.nii.gz`](files/GM_1x1x1.nii.gz): parcellation of the gray matter for defining the bundles of interest.
 
 After downloading all the data, the **content of the folder** should look like this:
 
@@ -37,7 +37,7 @@ First, we calculate the *connectome* corresponding to the input tractogram, i.e.
 os.system( 'tck2connectome -force -nthreads 0 -assignment_radial_search 2 -out_assignments fibers_assignment.txt demo01_fibers.tck GM_1x1x1.nii.gz connectome.csv' )
 ```
 
-**NB:** depending on the specific version of MRtrix installed on your computer, the connectome in the file `connectome.csv` can be stored using a *comma* or a *space* as delimiter. In the following code, please adapt the `delimiter` parameter accordingly.
+**NB:** depending on the specific version of MRtrix installed on your computer, the connectome in the file `connectome.csv` can be stored using a *comma* or a *space* as the delimiter. In the following code, please adapt the `delimiter` parameter accordingly.
 
 Then, using this information, we can extract from the tractogram only the *connecting streamlines*, i.e. those that do connect two valid gray-matter ROIs as defined in the file `GM_1x1x1.nii.gz` and re-organize them as contiguous groups in `demo01_fibers_connecting.tck`:
 
@@ -72,7 +72,7 @@ trk2dictionary.run(
 
 ## Initial evaluation with standard COMMIT
 
-COMMIT2 requires an *initial guess* for the relative importance of each bundle, in order to consider each bundle equally regardless of its cardinality (see Eq. 6 in the correspoding pubblication [here](References#a-new-method-for-accurate-in-vivo-mapping-of-human-brain-connections-using-microstructural-and-anatomical-information)). This is required to not penalize small bundles just because they are small or favour big ones because they are big. We can get such an initial guess by running the standard COMMIT:
+COMMIT2 requires an *initial guess* for the relative importance of each bundle, to consider each bundle equally regardless of its cardinality (see Eq. 6 in the corresponding publication [here](References#a-new-method-for-accurate-in-vivo-mapping-of-human-brain-connections-using-microstructural-and-anatomical-information)). This is required to not penalize small bundles just because they are small or favor big ones because they are big. We can get such an initial guess by running the standard COMMIT:
 
 ```python
 # convert the bvals/bvecs pair to a single scheme file
@@ -165,9 +165,9 @@ The following figure shows the (binary) connectomes corresponding to the *raw in
 
 ![maps](images/demo03_Fig01.png)
 
-As we can see, the connectomes are sparser with COMMIT and COMMIT2, as indeed the network density (computed with the [brain connectivity toolbox](https://sites.google.com/site/bctnet/)) is 0.66, 0.54 and 0.35, respectively.
+As we can see, the connectomes are sparser with COMMIT and COMMIT2, as indeed the network density (computed with the [brain connectivity toolbox](https://sites.google.com/site/bctnet/)) is 0.66, 0.54, and 0.35, respectively.
 
-However, despite sparser, the streamlines that were kept by COMMIT/COMMIT2 echibit a similar distribution (i.e., *streamline density*) and explain equally well the reference diffusion MR signal (e.g., *signal RMSE*), as show in the following figure:
+However, despite sparser, the streamlines that were kept by COMMIT/COMMIT2 exhibit a similar distribution (i.e., *streamline density*) and explain equally well the reference diffusion MR signal (e.g., *signal RMSE*), as shown in the following figure:
 
 ![connectomes](images/demo03_Fig02.png)
 
