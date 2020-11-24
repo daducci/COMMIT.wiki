@@ -7,7 +7,7 @@ This tutorial uses the same dataset as the [Getting Started](Getting-started) tu
 - [MRI data](files/demo01_data.zip)
 - [tractogram](files/demo01_fibers.tck)
 
-Then, **download into the same folder** the following file:
+Then, **download into the same folder** the following [file](files/GM_1x1x1.nii.gz):
 
 - `GM_1x1x1.nii.gz`: parcellation of the gray matter for deifining the bundles of interest.
 
