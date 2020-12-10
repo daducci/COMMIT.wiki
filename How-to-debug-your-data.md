@@ -18,7 +18,7 @@ COMMIT_debugger \
 - `dwi`: DWI data (4D NIFTI file);
 - `scheme`: corresponding acquisition scheme (Camino format);
 - `peaks`: major directions of the *hindered* water pools in each voxel (4D NIFTI file);
-- `tracts`: tractogram to generate the *restricted* contributions of the tracts in each voxel (.TRK or .TCK file);
+- `tracts`: tractogram to generate the *restricted* contributions of the tracts in each voxel (.TRK file); NB: no .TCK support for now
 - `map`: background map; default is a b0 computed from the DWI data.
 
 A **dropdown menu** will appear with right-click of the mouse.
