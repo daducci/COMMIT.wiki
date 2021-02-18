@@ -16,3 +16,4 @@ For questions, request assistance, suggest enhancements or new ideas as well as 
   * [[Custom forward models]]
   * [How to "debug" your data](How-to-debug-your-data)
   * [Frequently asked questions (FAQ)](Frequently-asked-questions)
+* [[Credits]]
