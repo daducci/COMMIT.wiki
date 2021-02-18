@@ -22,6 +22,8 @@ Alessandro Daducci with all the _Diffusion Imaging and Diffusion Estimation_ (DI
 
 * Francesco Gobbi (University of Verona)
 
+* Matteo Frigo (University of Verona)
+
 
 # References
 
