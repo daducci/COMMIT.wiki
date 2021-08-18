@@ -1,4 +1,4 @@
-This page is dedicated to thanking people who has been involved in this project as well as to collect all the papers that should be cited when using AMICO tool to fit different microstructural models.
+This page is dedicated to thanking people who has been involved in this project as well as to collect all the papers that should be cited when using COMMIT tool to fit different microstructural models.
 
 # Project leader
 
