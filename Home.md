@@ -9,6 +9,7 @@ For questions, request assistance, suggest enhancements or new ideas as well as 
 * Tutorials
   * [[Getting started]]
   * [[Importance of the forward model]]
+  * [[COMMIT2]]
   * [[Advanced solvers]]
 * [[References]]
 * Additional information
