@@ -28,7 +28,6 @@ import commit
 from commit import trk2dictionary
 ```
 
-
 ## Group the streamlines in bundles
 
 First, we calculate the *connectome* corresponding to the input tractogram, i.e. `demo01_fibers.tck`:
@@ -54,7 +53,6 @@ for i in range(C.shape[0]):
             CMD += ' bundles/bundle_%d-%d.tck' %(i+1,j+1)
 os.system( CMD + ' demo01_fibers_connecting.tck' )
 ```
-
 
 ## Import the tractogram
 
@@ -106,7 +104,7 @@ mit.save_results( path_suffix="_COMMIT1" )
 Retrieve the streamline contributions estimated by COMMIT for later use in COMMIT2:
 
 ```python
-x_nnls = mit.x.copy()
+x_nnls, _, _ = mit.get_coeffs( get_normalized=False )
 ```
 
 ## Preparing the anatomical prior on bundles
