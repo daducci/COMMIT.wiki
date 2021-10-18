@@ -3,6 +3,7 @@
 * Tutorials
   * [[Getting started]]
   * [[Importance of the forward model]]
+  * [[COMMIT2]]
   * [[Advanced solvers]]
 * [[References]]
 * Additional information
