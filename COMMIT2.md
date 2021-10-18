@@ -83,10 +83,10 @@ mit.load_data( 'DWI.nii.gz', 'DWI.scheme' )
 
 # use a forward-model with 1 Stick for the streamlines and 2 Balls for all the rest
 mit.set_model( 'StickZeppelinBall' )
-d_par   = 1.7E-3             # Parallel diffusivity [mm^2/s]
-d_perps = [ ]                # Perpendicular diffusivity(s) [mm^2/s]
-d_isos  = [ 1.7E-3, 3.0E-3 ] # Isotropic diffusivity(s) [mm^2/s]
-mit.model.set( d_par, d_perps, d_isos )
+d_par       = 1.7E-3             # Parallel diffusivity [mm^2/s]
+d_perps_zep = []                 # Perpendicular diffusivity(s) [mm^2/s]
+d_isos      = [ 1.7E-3, 3.0E-3 ] # Isotropic diffusivity(s) [mm^2/s]
+mit.model.set( d_par, d_perps_zep, d_isos )
 
 mit.generate_kernels( regenerate=True )
 mit.load_kernels()
