@@ -19,7 +19,7 @@ This step precomputes the *rotation matrices* used internally by COMMIT to *crea
 
 ```python
 import commit
-commit.core.setup()
+# commit.setup() # NB: this is required only the first time you run COMMIT
 ```
 
 ## Import the tractogram
