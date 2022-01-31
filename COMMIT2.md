@@ -26,6 +26,7 @@ import numpy as np
 import os
 import commit
 from commit import trk2dictionary
+# commit.setup() # NB: this is required only the first time you run COMMIT
 ```
 
 ## Group the streamlines in bundles
@@ -59,8 +60,6 @@ os.system( CMD + ' demo01_fibers_connecting.tck' )
 Import the tractogram just created into COMMIT:
 
 ```python
-commit.core.setup()
-
 trk2dictionary.run(
     filename_tractogram = 'demo01_fibers_connecting.tck',
     filename_mask       = 'WM.nii.gz',
