@@ -21,15 +21,16 @@ This will download and install COMMIT from the [Python Package Index](https://py
 To be sure of having the latest updates, download the source code from this repository, open the system shell and go to the folder where you downloaded this repository, and run:
 
 ```bash
-pip install .
+pip install . -U
 ```
 
-## Import COMMIT
+## Import COMMIT and configure it
 
-COMMIT is now available in your Python interpreter and can be imported as usual:
+COMMIT is now installed and can be imported in your Python interpreter as usual. The first time you use it, please run the following to configure it:
 
 ```python
 import commit
+commit.setup()
 ```
 
 ## Uninstall COMMIT
@@ -45,4 +46,3 @@ pip uninstall dmri-commit
 1. In order to use COMMIT, it is only necessary to install the Python code; no additional modules (e.g. SPAMS and NODDI) are required.
 
 2. Depending on the forward-model employed, COMMIT may require the [Camino](http://camino.org.uk) toolkit to generate the response functions, e.g., in case of the `Cylinder-Zeppelin-Ball` model. Please follow the corresponding [documentation](http://cmic.cs.ucl.ac.uk/camino//index.php?n=Main.Installation) to install Camino and make sure to include the folder containing the script `datasynth` in your system path.
-
