@@ -38,7 +38,6 @@ trk2dictionary.run(
 )
 
 import commit
-commit.core.setup() 
 mit = commit.Evaluation( '.', 'LausanneTwoShell' )
 mit.load_data( 'DWI.nii', 'DWI.scheme' )
 
