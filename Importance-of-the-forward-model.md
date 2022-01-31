@@ -49,7 +49,6 @@ Setup a *Microstructure Informed Tractography (mit)* experiment and load the dat
 
 ```python
 import commit
-commit.core.setup()
 
 mit = commit.Evaluation( 'STN96', 'scan1' )
 mit.CONFIG['doNormalizeSignal'] = False
