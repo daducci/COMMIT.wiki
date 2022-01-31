@@ -6,7 +6,7 @@ COMMIT is written in [Python](https://www.python.org/) and requires Python 3; ve
 
 The following installation procedures will install all these required libraries. In case of problems with a package, please refer to the corresponding website or write to us for assistance.
 
-## Install from PYPI
+## Install with PIP
 
 Open the system shell and run:
 
@@ -16,7 +16,7 @@ pip install dmri-commit
 
 This will download and install COMMIT from the [Python Package Index](https://pypi.org).
 
-### Import from sources
+## Install from sources
 
 To be sure of having the latest updates, download the source code from this repository, open the system shell and go to the folder where you downloaded this repository, and run:
 
@@ -24,9 +24,9 @@ To be sure of having the latest updates, download the source code from this repo
 pip install . -U
 ```
 
-## Import COMMIT and configure it
+## Initial setup
 
-COMMIT is now installed and can be imported in your Python interpreter as usual. The first time you use it, please run the following to configure it:
+COMMIT is now installed and can be imported in your Python interpreter as usual. The first time you use it, you need to run the following to configure it:
 
 ```python
 import commit
