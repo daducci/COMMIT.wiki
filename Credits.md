@@ -54,6 +54,12 @@ Ocampo-Pineda M, Schiavi S, Rheault F, Girard G, Petit L, Descoteaux M, Daducci 
 [Link to publisher](https://www.liebertpub.com/doi/abs/10.1089/brain.2020.0907)  
 ![Reference COMMIT2tree](images/reference_COMMIT2tree.png)
 
+## Incorporating outlier information into diffusion-weighted MRI modeling for robust microstructural imaging and structural brain connectivity analyses
+Sairanen V, Ocampo-Pineda M, Granziera C, Schiavi S, Daducci A  
+*Neuroimage* Vol. 247, 2022  
+[Link to publisher](https://www.sciencedirect.com/science/article/pii/S1053811921010739)  
+![Reference MBF](images/reference_conf_map.png)
+
 ## Bundle myelin fraction (BMF) mapping of different white matter connections using microstructure informed tractography
 Schiavi A, Lu P-J, Weigel M, Lutti A, Jones DK, Kappos L, Granziera C, Daducci A  
 *Neuroimage* Vol. 249, 2022  
