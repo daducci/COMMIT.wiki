@@ -10,23 +10,10 @@ This page is dedicated to thanking people who have been involved in this project
 
 ## Other major contributors
 
-* Simona Schiavi
-
-* Mario Alberto Ocampo-Pineda
-
-* Matteo Battocchio
-
-* Muhamed Barakovic
-
-* Erick Hernandez Gutierrez
-
-* Francois Rheault
-
-* Maxime Descoteaux
-
-* Francesco Gobbi
-
-* Matteo Frigo
+| Simona Schiavi    | Mario Ocampo-Pineda       | Matteo Battocchio |
+|---|---|---|
+| Muhamed Barakovic | Erick Hernandez-Gutierrez | Matteo Frigo      |
+| Francois Rheault  | Maxime Descoteaux         | Francesco Gobbi   |
 
 # References
 
