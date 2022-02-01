@@ -4,7 +4,9 @@ This page is dedicated to thanking people who have been involved in this project
 
 ## Project leader
 
-Alessandro Daducci with all the _Diffusion Imaging and Diffusion Estimation_ (DICE) lab at the University of Verona, Italy
+* Alessandro Daducci
+
+* All member of the _Diffusion Imaging and Diffusion Estimation_ (DICE) lab at the University of Verona, Italy
 
 ## Other major contributors
 
