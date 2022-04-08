@@ -4,6 +4,7 @@
   * [[Getting started]]
   * [[Importance of the forward model]]
   * [[COMMIT2]]
+  * [[Bundle myelin fraction (BMF) mapping with MySD]]
   * [[Advanced solvers]]
 * [[Credits]]
 * Additional information
