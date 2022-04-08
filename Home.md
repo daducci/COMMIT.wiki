@@ -10,8 +10,8 @@ For questions, request assistance, suggest enhancements or new ideas as well as 
   * [[Getting started]]
   * [[Importance of the forward model]]
   * [[COMMIT2]]
-  * [[Advanced solvers]]
   * [[Bundle myelin fraction (BMF) mapping with MySD]]
+  * [[Advanced solvers]]
 * [[Credits]]
 * Additional information
   * [[Conventions]]
