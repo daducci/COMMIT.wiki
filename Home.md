@@ -11,6 +11,7 @@ For questions, request assistance, suggest enhancements or new ideas as well as 
   * [[Importance of the forward model]]
   * [[COMMIT2]]
   * [[Advanced solvers]]
+  * [[Bundle myelin fraction (BMF) mapping with MySD]]
 * [[Credits]]
 * Additional information
   * [[Conventions]]
