@@ -19,7 +19,7 @@ After downloading all the data, the **content of the folder** should look like t
 
 ## Initial setup
 
-Open the *Python interpreter* and go to the folder containing all the files and import the following *required libraries*:
+Open the *Python interpreter*, go to the folder containing all the files and import the following *required libraries*:
 
 ```python
 import numpy as np
@@ -37,9 +37,9 @@ First, we calculate the *connectome* corresponding to the input tractogram, i.e.
 os.system( 'tck2connectome -force -nthreads 0 -assignment_radial_search 2 -out_assignments fibers_assignment.txt demo01_fibers.tck GM_1x1x1.nii.gz connectome.csv' )
 ```
 
-**NB:** depending on the specific version of MRtrix installed on your computer, the connectome in the file `connectome.csv` can be stored using a *comma* or a *space* as the delimiter. In the following code, please adapt the `delimiter` parameter accordingly.
+**NB:** depending on the specific version of MRtrix installed on your computer, the connectome in the file `connectome.csv` can be stored using a *comma* or a *space* as the delimiter; thus, in the following code please adapt the `delimiter` parameter accordingly.
 
-Then, using this information, we can extract from the tractogram only the *connecting streamlines*, i.e. those that do connect two valid gray-matter ROIs as defined in the file `GM_1x1x1.nii.gz` and re-organize them as contiguous groups in `demo01_fibers_connecting.tck`:
+Using this information, we can extract from the tractogram only the *connecting streamlines*, i.e. those that do connect two valid gray-matter ROIs as defined in the file `GM_1x1x1.nii.gz` and re-organize them as contiguous groups in `demo01_fibers_connecting.tck`:
 
 ```python
 if not os.path.isdir( 'bundles' ) :
@@ -49,9 +49,12 @@ os.system( 'connectome2tck -force -nthreads 0 -exclusive -files per_edge -keep_s
 C = np.loadtxt( 'connectome.csv', delimiter=',' ) # NB: change 'delimiter' to suits your needs
 CMD = 'tckedit -force -nthreads 0'
 for i in range(C.shape[0]):
+    CMD_i = 'tckedit -force -nthreads 0'
     for j in range(i,C.shape[0]):
         if C[i,j] > 0 :
-            CMD += ' bundles/bundle_%d-%d.tck' %(i+1,j+1)
+            CMD_i += ' bundles/bundle_%d-%d.tck' %(i+1,j+1)
+    os.system( CMD_i + ' bundles/demo01_fibers_connecting_%d.tck' % (i+1) )
+    CMD += ' bundles/demo01_fibers_connecting_%d.tck' %(i+1)
 os.system( CMD + ' demo01_fibers_connecting.tck' )
 ```
 
@@ -123,7 +126,7 @@ tmp = np.insert( np.cumsum(group_size), 0 , 0)
 group_idx = np.array( [np.arange(tmp[i],tmp[i+1]) for i in range(len(tmp)-1)] )
 ```
 
-Now, we compute the *individual weight for each bundle* in order to penalizes all groups of streamlines in the same manner regardless of their cardinality, i.e. Eq. 6:
+Now, we compute the *individual weight for each bundle* in order to penalize all groups of streamlines in the same manner regardless of their cardinality (see Eq. 6):
 
 ```python
 group_w = np.empty_like( group_size, dtype=np.float64 )
