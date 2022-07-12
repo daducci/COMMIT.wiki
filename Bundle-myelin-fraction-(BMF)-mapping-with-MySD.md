@@ -19,7 +19,7 @@ trk2dictionary.run(
 mit = commit.Evaluation()
 mit.set_config('doNormalizeSignal', False)
     
-mit.load_data( 'myelin_map.nii.gz' )
+mit.load_data( 'myelin_map.nii.gz', None )
 ```
 
 Now the data are loaded and you are ready to perform MySD
