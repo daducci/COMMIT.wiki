@@ -1,4 +1,7 @@
 This tutorial illustrates the basics for using the COMMIT framework to **evaluate the evidence of a tractogram**.
+> ℹ️ **Info**
+>
+> Commands in this tutorial refer to the latest version of COMMIT. Older versions may not be compatible.
 
 ## Download data
 
@@ -95,7 +98,7 @@ amico.util.fsl2scheme( 'bvals.txt', 'bvecs.txt', 'DWI.scheme' )
 Now, load the data (see [our conventions](Conventions#folder-structure) on the folder structure):
 
 ```python
-mit = commit.Evaluation( '.', '.' )
+mit = commit.Evaluation()
 mit.load_data( 'DWI.nii.gz', 'DWI.scheme' )
 ```
 
