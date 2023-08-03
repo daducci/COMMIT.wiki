@@ -1,7 +1,7 @@
 This tutorial illustrates the basics for using the COMMIT framework to **evaluate the evidence of a tractogram**.
 > ℹ️ **Info**
 >
-> Commands in this tutorial refer to the latest version of COMMIT. Older versions may not be compatible.
+> Commands in this tutorial refer to the latest version of COMMIT. Older versions may not be compatible. The list of changes and updates can be found [here](New_features).
 
 ## Download data
 
@@ -54,15 +54,17 @@ The output should look like this:
 	- Min segment len  = 0.001 mm
 	- Min fiber len    = 0.00 mm
 	- Max fiber len    = 250.00 mm
-	- Do not blur fibers
+	- Do not blur streamlines
 	- Output written to "./COMMIT"
+	- Temporary files written to "./COMMIT/temp"
+	- Using parallel computation with 10 threads
 
    * Loading data:
 	- Tractogram
 		- geometry taken from "peaks.nii.gz"
 		- 106 x 106 x 60
 		- 2.0000 x 2.0000 x 2.0000
-		- 283522 fibers
+		- 283522 streamlines
 	- Filtering mask
 		- 106 x 106 x 60
 		- 2.0000 x 2.0000 x 2.0000
@@ -74,15 +76,15 @@ The output should look like this:
 		- flipping axes : [ x=False, y=False, z=False ]
 
    * Exporting IC compartments:
-     [ 283522 fibers kept, 16664340 segments in total ]
+     [ 283522 streamlines kept, 16664340 segments in total ]
 
    * Exporting EC compartments:
      [ 53008 voxels, 145434 segments ]
 
-   [ 14.3 seconds ]
+   [ 1.9 seconds ]
 ```
 
-Please note that, in this particular example, in order to have all the data in the same reference system we had to apply a translation of half voxel to the fibers, as can be noticed in the following figure:
+Please note that, in this particular example, in order to have all the data in the same reference system we had to apply a translation of half voxel to the streamlines, as can be noticed in the following figure:
 
 ![Shift in the data](images/demo01_streamline_shift.jpg)
 
@@ -113,7 +115,7 @@ The output should be something like:
 	* Acquisition scheme:
 		- 100 samples, 2 shells
 		- 10 @ b=0, 30 @ b=700.0, 60 @ b=2000.0
-   [ 1.2 seconds ]
+   [ 0.7 seconds ]
 
 -> Preprocessing:
 	* Normalizing to b0... [ min=0.00, max=290.00, mean=0.65 ]
@@ -146,14 +148,14 @@ and the output should look like this:
 ```
 -> Simulating with "Stick-Zeppelin-Ball" model:
    [==================================================] 100.0%
-   [ 2.7 seconds ]
+   [ 0.1 seconds ]
 
 -> Resampling LUT for subject ".":
 	* Keeping all b0 volume(s)...
    [==================================================] 100.0%
 	  [ OK ]
 	* Normalizing... [ OK ]
-   [ 1.0 seconds ]
+   [ 0.0 seconds ]
 ```
 
 ## Load the sparse data-structure
@@ -164,15 +166,15 @@ Load in memory the sparse data-structure previously created with `trk2dictionary
 mit.load_dictionary( 'COMMIT' )
 ```
 
-The output should show that around 280K fibers have been loaded, in addition to 145K segments for the extra-cellular contributions in the 53K voxels of the white matter:
+The output should show that around 280K streamlines have been loaded, in addition to 145K segments for the extra-cellular contributions in the 53K voxels of the white matter:
 
 ```
 -> Loading the dictionary:
-	* Segments from the tracts... [ 283522 fibers and 16664340 segments ]
+	* Segments from the tracts... [ 283522 streamlines and 16664340 segments ]
 	* Segments from the peaks...  [ 145434 segments ]
 	* Isotropic contributions...  [ 53008 voxels ]
 	* Post-processing...          [ OK ]
-   [ 3.0 seconds ]
+   [ 2.6 seconds ]
 ```
 
 ## Build the linear operator A
@@ -188,13 +190,13 @@ The output should be  similar to this:
 
 ```
 -> Distributing workload to different threads:
-	* Number of threads : 4
+	* Number of threads : 10
 	* A operator...  [ OK ]
 	* A' operator... [ OK ]
-   [ 1.5 seconds ]
+   [ 1.6 seconds ]
 
 -> Building linear operator A:
-   [ 1.0 seconds ]
+   [ 2.0 seconds ]
 ```
 
 NB: the *number of threads* is automatically set to the maximum number found in the system (4 in this example), but this value can be manually set, e.g., `mit.set_threads( 1 )`.
@@ -223,7 +225,7 @@ The optimization progress is displayed by default:
  140  |  1.0210809e+04  0.0000000e+00  |  1.0210809e+04  1.0001744e+01  9.7952516e-04  |  1.5095913e+00  4.0339229e-03
 < Stopping criterion: REL_OBJ >
 
-   [ 00h 03m 07s ]
+   [ 00h 00m 21s ]
 ```
 
 where the columns report, among other information, the *iteration number*, the current *cost function* and its *relative change* between two consecutive iterations.
@@ -250,7 +252,7 @@ As shown in the output, the results are saved in the folder `Results_StickZeppel
 	* Configuration and results:
 		- streamline_weights.txt... [ OK ]
 		- results.pickle...         [ OK ]
-   [ 1.4 seconds ]
+   [ 0.5 seconds ]
 ```
 
 The streamline weights estimated by COMMIT, i.e., one coefficient for each streamline in the input tractogram `demo01_fibers.tck`, can be found in the file `streamline_weights.txt`:

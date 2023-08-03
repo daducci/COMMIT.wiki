@@ -8,6 +8,7 @@
   * [[Advanced solvers]]
 * [[Credits]]
 * Additional information
+  * [What's new](https://github.com/daducci/COMMIT/wiki/New_features)
   * [[Conventions]]
   * [[Custom forward models]]
   * [How to "debug" your data](How-to-debug-your-data)

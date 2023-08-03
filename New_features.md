@@ -1,0 +1,36 @@
+This tutorial illustrates the new features implemented in COMMIT version 2.0.0.
+
+# Tractogram import and streamline representation
+* ### Redundancy reduction
+
+> We introduce a novel streamline representation to reduce redundancy in tractography. This is performed in two steps:
+>
+> 1. Clustering of the streamlines based on their average euclidean distance, by setting a threshold `blur_clust_thr` (in mm). This step can exploit anatomical information by setting `blur_clust_groupby` to a nifti file containing cortical/subcortiical regions parcellation. This will cluster the streamlines based on their average distance within each tract. If `blur_clust_groupby` is not set, the clustering will be performed on the whole brain.
+> 2. Changing each streamline internal representation by setting `blur_core_extent` (in mm) and `blur_gauss_extent` (in mm). We suggest to set `blur_core_extent` equal to `blur_clust_thr` and `blur_gauss_extent`=1.
+> 
+
+    NB: step 1 can be skipped if previously performed using other softwares such as [MRtrix](https://www.mrtrix.org) or [dipy](https://dipy.org).
+
+* ### Parallel computation
+
+    We added the possibility to import a tractogram using parallel threads. This is particularly useful when dealing with large tractograms, as it can significantly reduce the time required to import the data. The following code shows how to import a tractogram in parallel using 10 threads by setting `n_threads`=10. If this parameter is not set, tht method will try to use all the available threads.
+
+    Running with `n_threads`>1 will create a temporary folder named `temp` which will be deleted at the end of the process. If you want to keep the temporary folder, set `keep_temp`=True.
+
+```python
+from commit import trk2dictionary
+trk2dictionary.run(
+    filename_tractogram = 'demo01_fibers.tck',
+    filename_peaks      = 'peaks.nii.gz',
+    filename_mask       = 'WM.nii.gz',
+    fiber_shift         = 0.5,
+    n_threads           = 10,
+    blur_clust_thr      = 2,
+    blur_clust_groupby  = None,
+    blur_core_extent    = 2,
+    blur_gauss_extent   = 1.2,
+    keep_temp           = False,
+    peaks_use_affine    = True
+)
+```
+
