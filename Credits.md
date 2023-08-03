@@ -8,12 +8,20 @@ This page is dedicated to thanking people who have been involved in this project
 
 * All member of the _Diffusion Imaging and Diffusion Estimation_ (DICE) lab at the University of Verona, Italy
 
+
 ## Other major contributors
 
-| Simona Schiavi    | Mario Ocampo-Pineda       | Matteo Battocchio |
-|---|---|---|
-| Muhamed Barakovic | Erick Hernandez-Gutierrez | Matteo Frigo      |
-| Francois Rheault  | Maxime Descoteaux         | Francesco Gobbi   |
+* Simona Schiavi
+* Mario Ocampo-Pineda
+* Matteo Battocchio
+* Ilaria Gabusi
+* Clorindo Notte
+* Muhamed Barakovic
+* Erick Hernandez-Gutierrez
+* Matteo Frigo
+* Francois Rheault
+* Maxime Descoteaux
+* Francesco Gobbi
 
 # References
 
