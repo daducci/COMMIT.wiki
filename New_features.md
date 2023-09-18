@@ -2,13 +2,13 @@
 This tutorial illustrates the new features/improvements implemented in the latest version of `COMMIT` (v2.0.0).
 * ### Redundancy reduction
 
-> We introduce a novel streamline representation to reduce redundancy in tractography. This is performed in two steps:
->
-> 1. Clustering of the streamlines based on their average euclidean distance, by setting a threshold `blur_clust_thr` (in mm). By setting `blur_clust_groupby`, it can exploit anatomical information deriving from a nifti image containing cortical/subcortiical GM parcellation. This will cluster streamlines connecting the same regions based on their average distance using parallel computation (__fast__). If `blur_clust_groupby` is not set, the clustering will be performed single thread on the whole brain (__slow__).
-> 2. Changing each streamline internal representation by setting `blur_core_extent` (in mm) and `blur_gauss_extent` (in mm). We suggest to set `blur_core_extent` equal to `blur_clust_thr` and `blur_gauss_extent`=1.
-> 
+We introduce a novel streamline representation to reduce redundancy in tractography. This is performed in two steps:
+1. Clustering of the streamlines based on their average euclidean distance, by setting a threshold `blur_clust_thr` (in mm). By setting `blur_clust_groupby`, it can exploit anatomical information deriving from a nifti image containing cortical/subcortiical GM parcellation. This will cluster streamlines connecting the same regions based on their average distance using parallel computation (__fast__). If `blur_clust_groupby` is not set, the clustering will be performed single thread on the whole brain (__slow__).
+2. Changing each streamline internal representation by setting `blur_core_extent` (in mm) and `blur_gauss_extent` (in mm). We suggest to set `blur_core_extent` equal to `blur_clust_thr` and `blur_gauss_extent`=1. 
 
-    NB: step 1 can be skipped if previously performed using other softwares such as [MRtrix](https://www.mrtrix.org) or [dipy](https://dipy.org).
+> **Note**
+>
+> step 1 can be skipped if previously performed using other softwares such as [MRtrix](https://www.mrtrix.org) or [dipy](https://dipy.org).
 
 * ### Parallel computation
 
