@@ -1,4 +1,4 @@
-This page is dedicated to thanking people who have been involved in this project as well as collecting all the papers that should be cited when using the COMMIT framework to fit different microstructural models.
+This page is dedicated to thanking people who have been involved in this project, as well as to collecting all the papers that should be cited when using the COMMIT framework to fit different microstructural models.
 
 # Code developers, testers, and maintainers
 
@@ -6,22 +6,22 @@ This page is dedicated to thanking people who have been involved in this project
 
 * Alessandro Daducci
 
-* All member of the _Diffusion Imaging and Diffusion Estimation_ (DICE) lab at the University of Verona, Italy
+## Other major contributors (alphabetical order)
 
+* All members of the _Diffusion Imaging and Diffusion Estimation_ (DICE) lab at the University of Verona, Italy
 
-## Other major contributors
-
-* Simona Schiavi
-* Mario Ocampo-Pineda
-* Matteo Battocchio
-* Ilaria Gabusi
-* Clorindo Notte
 * Muhamed Barakovic
-* Erick Hernandez-Gutierrez
-* Matteo Frigo
-* Francois Rheault
+* Matteo Battocchio
+* Rafael Carrillo
 * Maxime Descoteaux
+* Matteo Frigo
+* Ilaria Gabusi
 * Francesco Gobbi
+* Erick Hernandez-Gutierrez
+* Clorindo Notte
+* Mario Ocampo-Pineda
+* Francois Rheault
+* Simona Schiavi
 
 # References
 
