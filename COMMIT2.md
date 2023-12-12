@@ -123,7 +123,7 @@ With this information, we create an array with the *indices of the streamlines* 
 
 ```python
 tmp = np.insert( np.cumsum(group_size), 0, 0 )
-group_idx = np.array( [np.arange(tmp[i],tmp[i+1]) for i in range(len(tmp)-1)], dtype=np.object_ )
+group_idx = np.fromiter( [np.arange(tmp[i],tmp[i+1]) for i in range(len(tmp)-1)], dtype=np.object_ )
 ```
 
 Now, we compute the *individual weight for each bundle* in order to penalize all groups of streamlines in the same manner regardless of their cardinality (see Eq. 6):
