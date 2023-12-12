@@ -16,7 +16,7 @@ This wiki contains a series of tutorials/demos to show how to use the COMMIT fra
 * [[Credits]]
 * Additional information
   * [What's new](https://github.com/daducci/COMMIT/wiki/New_features)
-  * [Conventions]
+  * [[Conventions]]
   * [[Custom forward models]]
   * [How to "debug" your data](How-to-debug-your-data)
   * [Frequently asked questions (FAQ)](Frequently-asked-questions)
