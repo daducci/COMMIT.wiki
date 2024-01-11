@@ -12,4 +12,5 @@
   * [[Conventions]]
   * [[Custom forward models]]
   * [How to "debug" your data](How-to-debug-your-data)
+  * [Supplementary data/code](Supplementary-data-code)
   * [Frequently asked questions (FAQ)](Frequently-asked-questions)
