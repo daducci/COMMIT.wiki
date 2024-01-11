@@ -19,4 +19,5 @@ This wiki contains a series of tutorials/demos to show how to use the COMMIT fra
   * [[Conventions]]
   * [[Custom forward models]]
   * [How to "debug" your data](How-to-debug-your-data)
+  * [Supplementary data/code](Supplementary-data-code)
   * [Frequently asked questions (FAQ)](Frequently-asked-questions)
