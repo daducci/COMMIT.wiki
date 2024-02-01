@@ -137,14 +137,17 @@ for k in range(group_size.size) :
 Finally, we create the *regularization term* implementing the anatomical prior that axons are organized in bundles. Please recall that this requires a regularization parameter lambda to be defined, i.e. `reg_lambda`:
 
 ```python
-reg_lambda = 5e-4 # change to suit your needs
+reg_lambda = 0.12 # change to suit your needs
 
-prior_on_bundles = commit.solvers.init_regularisation(
-    mit,
-    regnorms    = [commit.solvers.group_sparsity, commit.solvers.non_negative, commit.solvers.non_negative],
-    structureIC = group_idx,
-    weightsIC   = group_w,
-    lambdas     = [reg_lambda, 0.0, 0.0]
+params_IC = {}
+params_IC['group_idx'] = group_idx
+params_IC['group_weights'] = group_w
+
+mit.set_regularisation(
+    regularisers   = ('group_lasso', None, None),
+    is_nonnegative = (True, True, True), 
+    lambdas        = (reg_lambda, None, None),
+    params         = (params_IC, None, None)
 )
 ```
 
@@ -155,7 +158,7 @@ prior_on_bundles = commit.solvers.init_regularisation(
 We can now fit the streamlines to the diffusion MRI signal using COMMIT2 (i.e. COMMIT with bundle regularization):
 
 ```python
-mit.fit( tol_fun=1e-3, max_iter=1000, regularisation=prior_on_bundles, verbose=False )
+mit.fit( tol_fun=1e-3, max_iter=1000, verbose=False )
 mit.save_results( path_suffix="_COMMIT2" )
 ```
 
