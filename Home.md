@@ -12,7 +12,6 @@ This wiki contains a series of tutorials/demos to show how to use the COMMIT fra
   * [[Importance of the forward model]]
   * [[COMMIT2]]
   * [[Bundle myelin fraction (BMF) mapping with MySD]]
-  * [[Advanced solvers]]
 * [[Credits]]
 * Additional information
   * [What's new](https://github.com/daducci/COMMIT/wiki/New_features)
