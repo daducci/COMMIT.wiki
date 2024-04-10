@@ -43,45 +43,44 @@ trk2dictionary.run(
 The output should look like this:
 
 ```
--> Creating the dictionary from tractogram:
-
+Creating data structure from tractogram:                                   
    * Configuration:
-	- Segment position = COMPUTE INTERSECTIONS
-	- Fiber shift X    = 0.500 (voxel-size units)
-	- Fiber shift Y    = 0.500 (voxel-size units)
-	- Fiber shift Z    = 0.500 (voxel-size units)
-	- Points to skip   = 0
-	- Min segment len  = 0.001 mm
-	- Min fiber len    = 0.00 mm
-	- Max fiber len    = 250.00 mm
-	- Do not blur streamlines
-	- Output written to "./COMMIT"
-	- Temporary files written to "./COMMIT/temp"
-	- Using parallel computation with 10 threads
-
+      - Segment position = COMPUTE INTERSECTIONS
+      - Coordinates shift in X = 0.500 (voxel-size units)
+      - Coordinates shift in Y = 0.500 (voxel-size units)
+      - Coordinates shift in Z = 0.500 (voxel-size units)
+      - Min segment len  = 0.001 mm
+      - Min streamline len    = 0.00 mm
+      - Max streamline len    = 250.00 mm
+      - Do not blur streamlines
+      - Output written to "./COMMIT"
+      - Temporary files written to "./COMMIT/temp"
+      - Using parallel computation with 10 threads
    * Loading data:
-	- Tractogram
-		- geometry taken from "peaks.nii.gz"
-		- 106 x 106 x 60
-		- 2.0000 x 2.0000 x 2.0000
-		- 283522 streamlines
-	- Filtering mask
-		- 106 x 106 x 60
-		- 2.0000 x 2.0000 x 2.0000
-	- EC orientations
-		- 106 x 106 x 60 x 9
-		- 2.0000 x 2.0000 x 2.0000
-		- ignoring peaks < 0.10 * MaxPeak
-		- using affine matrix
-		- flipping axes : [ x=False, y=False, z=False ]
-
+      - Tractogram
+         - geometry taken from "peaks.nii.gz"
+         - 106 x 106 x 60
+         - 2.0000 x 2.0000 x 2.0000
+         - 283522 streamlines
+      - Filtering mask
+         - 106 x 106 x 60
+         - 2.0000 x 2.0000 x 2.0000
+      - EC orientations
+         - 106 x 106 x 60 x 9
+         - 2.0000 x 2.0000 x 2.0000
+         - ignoring peaks < 0.10 * MaxPeak
+         - using affine matrix
+         - flipping axes : [ x=False, y=False, z=False ]
+      - No ISO map specified, using tdi
    * Exporting IC compartments:
-     [ 283522 streamlines kept, 16664340 segments in total ]
-
+      [ 283522 streamlines kept, 15825021 segments in total ]                     
    * Exporting EC compartments:
-     [ 53008 voxels, 145434 segments ]
-
-   [ 1.9 seconds ]
+      [ 53008 voxels, 145434 segments ]
+   * Exporting ISO compartments:
+      [ 53008 voxels ]
+   * Saving data structure 
+   * Saving TDI and MASK maps
+[ 00:03 ]
 ```
 
 Please note that, in this particular example, in order to have all the data in the same reference system we had to apply a translation of half voxel to the streamlines, as can be noticed in the following figure:
@@ -107,20 +106,23 @@ mit.load_data( 'DWI.nii.gz', 'DWI.scheme' )
 The output should be something like:
 
 ```
--> Loading data:
-	* DWI signal:
-		- dim    : 106 x 106 x 60 x 100
-		- pixdim : 2.000 x 2.000 x 2.000
-		- values : min=0.00, max=4095.00, mean=54.18
-	* Acquisition scheme:
-		- 100 samples, 2 shells
-		- 10 @ b=0, 30 @ b=700.0, 60 @ b=2000.0
-   [ 0.7 seconds ]
+Loading data:                                                              
+   * Acquisition scheme:
+      - diffusion-weighted signal
+      - 100 samples, 2 shells
+      - 10 @ b=0, 30 @ b=700.0, 60 @ b=2000.0
+   * Signal dataset:
+      - dim    : 106 x 106 x 60 x 100
+      - pixdim : 2.000 x 2.000 x 2.000
+      - values : min=0.00, max=4095.00, mean=54.18
+[ 00:00 ]                                                                  
 
--> Preprocessing:
-	* Normalizing to b0... [ min=0.00, max=290.00, mean=0.65 ]
-	* Keeping all b0 volume(s)... [ 106 x 106 x 60 x 100 ]
-   [ 0.1 seconds ]
+Preprocessing:                                                             
+   * Normalizing to b0 
+      [ min=0.00, max=290.00, mean=0.65 ]
+   * Keeping all b0 volume(s)
+      [ 106 x 106 x 60 x 100 ]
+[ 00:00 ]   
 ```
 
 ## Set the forward model
@@ -146,16 +148,14 @@ mit.load_kernels()
 and the output should look like this:
 
 ```
--> Simulating with "Stick-Zeppelin-Ball" model:
-   [==================================================] 100.0%
-   [ 0.1 seconds ]
+Simulating with "Stick-Zeppelin-Ball" model:                               
+[ 00:00 ]                                                                  
 
--> Resampling LUT for subject ".":
-	* Keeping all b0 volume(s)...
-   [==================================================] 100.0%
-	  [ OK ]
-	* Normalizing... [ OK ]
-   [ 0.0 seconds ]
+Loading the kernels:                                                       
+   * Resampling LUT for subject ".": 
+      - Keeping all b0 volume(s)
+      - Normalizing kernels 
+[ 00:00 ]
 ```
 
 ## Load the sparse data-structure
@@ -169,12 +169,15 @@ mit.load_dictionary( 'COMMIT' )
 The output should show that around 280K streamlines have been loaded, in addition to 145K segments for the extra-cellular contributions in the 53K voxels of the white matter:
 
 ```
--> Loading the dictionary:
-	* Segments from the tracts... [ 283522 streamlines and 16664340 segments ]
-	* Segments from the peaks...  [ 145434 segments ]
-	* Isotropic contributions...  [ 53008 voxels ]
-	* Post-processing...          [ OK ]
-   [ 2.6 seconds ]
+Loading the dictionary:                                                    
+   * Segments from the tracts 
+      - 283522 fibers and 15825021 segments
+   * Segments from the peaks 
+      - 145434 segments
+   * Isotropic contributions 
+      - 53008 voxels
+   * Post-processing 
+[ 00:02 ]
 ```
 
 ## Build the linear operator A
@@ -189,14 +192,14 @@ mit.build_operator()
 The output should be  similar to this:
 
 ```
--> Distributing workload to different threads:
-	* Number of threads : 10
-	* A operator...  [ OK ]
-	* A' operator... [ OK ]
-   [ 1.6 seconds ]
+Distributing workload to different threads:                                
+   * Number of threads : 10
+   * A operator  
+   * A' operator 
+[ 00:01 ]                                                                  
 
--> Building linear operator A:
-   [ 2.0 seconds ]
+Building linear operator A:                                                
+[ 00:02 ]
 ```
 
 NB: the *number of threads* is automatically set to the maximum number found in the system (4 in this example), but this value can be manually set, e.g., `mit.set_threads( 1 )`.
@@ -206,26 +209,38 @@ NB: the *number of threads* is automatically set to the maximum number found in 
 To fit the model (`Stick-Zeppelin-Ball` in this case) to the data, simply run:
 
 ```python
+mit.set_verbose(4)
 mit.fit( tol_fun=1e-3, max_iter=1000 )
 ```
 
-The optimization progress is displayed by default:
+In order to solve the NNLS problem, before starting the fit, the regularisation is set to None and the non negativity constraint is used.
+
+The optimization progress is not displayed in details by default. In order to show it, we set the level of verbosity to 4.
 
 ```
--> Fit model using "nnls":
-      |  1/2||Ax-y||^2      Omega      |  Cost function    Abs error      Rel error    |      Abs x          Rel x
-------|--------------------------------|-----------------------------------------------|------------------------------
-   1  |  2.8824892e+05  0.0000000e+00  |  2.8824892e+05  4.0306793e+05  1.3983328e+00  |  5.4057490e+01  1.0000000e+00
-   2  |  2.3378806e+05  0.0000000e+00  |  2.3378806e+05  5.4460861e+04  2.3294972e-01  |  1.6251658e+01  2.6647239e-01
-   3  |  1.9746841e+05  0.0000000e+00  |  1.9746841e+05  3.6319650e+04  1.8392638e-01  |  1.4524881e+01  2.0469624e-01
-...
-...
- 138  |  1.0231110e+04  0.0000000e+00  |  1.0231110e+04  1.0601612e+01  1.0362132e-03  |  1.5289716e+00  4.1011283e-03
- 139  |  1.0220811e+04  0.0000000e+00  |  1.0220811e+04  1.0299621e+01  1.0077107e-03  |  1.5192500e+00  4.0673395e-03
- 140  |  1.0210809e+04  0.0000000e+00  |  1.0210809e+04  1.0001744e+01  9.7952516e-04  |  1.5095913e+00  4.0339229e-03
-< Stopping criterion: REL_OBJ >
+Setting regularisation:                                                    
+   * IC compartment:
+      - Non-negativity constraint: True
+   * EC compartment:
+      - Non-negativity constraint: True
+   * ISO compartment:
+      - Non-negativity constraint: True
+[ 00:00 ]                                                                  
 
-   [ 00h 00m 21s ]
+Fit model:                                                                 
+
+      |  1/2||Ax-y||^2      Omega      |  Cost function    Abs error      Rel error    |      Abs x          Rel x    
+------|--------------------------------|-----------------------------------------------|------------------------------
+   1  |  2.8815304e+05  0.0000000e+00  |  2.8815304e+05  4.0316380e+05  1.3991308e+00  |  5.4060948e+01  1.0000000e+00
+   2  |  2.3368418e+05  0.0000000e+00  |  2.3368418e+05  5.4468867e+04  2.3308753e-01  |  1.6252137e+01  2.6646384e-01
+   3  |  1.9736251e+05  0.0000000e+00  |  1.9736251e+05  3.6321671e+04  1.8403532e-01  |  1.4524594e+01  2.0468222e-01
+...
+...
+ 138  |  1.0236157e+04  0.0000000e+00  |  1.0236157e+04  1.0582135e+01  1.0337996e-03  |  1.5259300e+00  4.0981471e-03
+ 139  |  1.0225869e+04  0.0000000e+00  |  1.0225869e+04  1.0288392e+01  1.0061142e-03  |  1.5166781e+00  4.0656073e-03
+ 140  |  1.0215874e+04  0.0000000e+00  |  1.0215874e+04  9.9943213e+00  9.7831286e-04  |  1.5070904e+00  4.0323663e-03
+< Stopping criterion: Relative tolerance on the objective >
+[ 00:20 ] 
 ```
 
 where the columns report, among other information, the *iteration number*, the current *cost function* and its *relative change* between two consecutive iterations.
@@ -241,18 +256,18 @@ mit.save_results()
 As shown in the output, the results are saved in the folder `Results_StickZeppelinBall`:
 
 ```
--> Saving results to "Results_StickZeppelinBall/*":
-	* Fitting errors:
-		- RMSE...  [ 0.059 +/- 0.018 ]
-		- NRMSE... [ 0.118 +/- 0.037 ]
-	* Voxelwise contributions:
-		- Intra-axonal... [ OK ]
-		- Extra-axonal... [ OK ]
-		- Isotropic...    [ OK ]
-	* Configuration and results:
-		- streamline_weights.txt... [ OK ]
-		- results.pickle...         [ OK ]
-   [ 0.5 seconds ]
+Saving results to "Results_StickZeppelinBall/*":                           
+   * Fitting errors:
+      - RMSE:  0.059 +/- 0.018
+      - NRMSE: 0.118 +/- 0.037
+   * Voxelwise contributions:
+      - Intra-axonal 
+      - Extra-axonal 
+      - Isotropic    
+   * Configuration and results:
+      - streamline_weights.txt 
+      - results.pickle 
+[ 00:00 ] 
 ```
 
 The streamline weights estimated by COMMIT, i.e., one coefficient for each streamline in the input tractogram `demo01_fibers.tck`, can be found in the file `streamline_weights.txt`:

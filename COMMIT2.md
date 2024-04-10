@@ -1,5 +1,7 @@
 This tutorial illustrates the basics to begin using COMMIT2.
-
+> ℹ️ **Info**
+>
+> Commands in this tutorial refer to the latest version of COMMIT. Older versions may not be compatible. The list of changes and updates can be found [here](New_features).
 ## Download data
 
 This tutorial uses the same dataset as the [Getting Started](Getting-started) tutorial:
@@ -15,7 +17,7 @@ After downloading all the data, the **content of the folder** should look like t
 
 ![files](images/demo03_files.png)
 
-**NB:** in this tutorial we will make use of the [MRtrix](https://www.mrtrix.org) toolbox for several key operations to prepare the data for COMMIT. However, one could also use his/her preferred software to achieve the same functionalities.
+<!-- **NB:** in this tutorial we will make use of the [MRtrix](https://www.mrtrix.org) toolbox for several key operations to prepare the data for COMMIT. However, one could also use his/her preferred software to achieve the same functionalities. -->
 
 ## Initial setup
 
@@ -34,28 +36,15 @@ from commit import trk2dictionary
 First, we calculate the *connectome* corresponding to the input tractogram, i.e. `demo01_fibers.tck`:
 
 ```python
-os.system( 'tck2connectome -force -nthreads 0 -assignment_radial_search 2 -out_assignments fibers_assignment.txt demo01_fibers.tck GM_1x1x1.nii.gz connectome.csv' )
+os.system( 'dice_connectome_build fibers_assignment.txt connectome.csv -t demo01_fibers.tck -a GM_1x1x1.nii.gz -f')
 ```
 
-**NB:** depending on the specific version of MRtrix installed on your computer, the connectome in the file `connectome.csv` can be stored using a *comma* or a *space* as the delimiter; thus, in the following code please adapt the `delimiter` parameter accordingly.
+<!-- **NB:** depending on the specific version of MRtrix installed on your computer, the connectome in the file `connectome.csv` can be stored using a *comma* or a *space* as the delimiter; thus, in the following code please adapt the `delimiter` parameter accordingly. -->
 
 Using this information, we can extract from the tractogram only the *connecting streamlines*, i.e. those that do connect two valid gray-matter ROIs as defined in the file `GM_1x1x1.nii.gz` and re-organize them as contiguous groups in `demo01_fibers_connecting.tck`:
 
 ```python
-if not os.path.isdir( 'bundles' ) :
-    os.mkdir( 'bundles' )
-os.system( 'connectome2tck -force -nthreads 0 -exclusive -files per_edge -keep_self demo01_fibers.tck fibers_assignment.txt bundles/bundle_' )
-
-C = np.loadtxt( 'connectome.csv', delimiter=',' ) # NB: change 'delimiter' to suits your needs
-CMD = 'tckedit -force -nthreads 0'
-for i in range(C.shape[0]):
-    CMD_i = 'tckedit -force -nthreads 0'
-    for j in range(i,C.shape[0]):
-        if C[i,j] > 0 :
-            CMD_i += ' bundles/bundle_%d-%d.tck' %(i+1,j+1)
-    os.system( CMD_i + ' bundles/demo01_fibers_connecting_%d.tck' % (i+1) )
-    CMD += ' bundles/demo01_fibers_connecting_%d.tck' %(i+1)
-os.system( CMD + ' demo01_fibers_connecting.tck' )
+os.system( 'dice_tractogram_sort demo01_fibers.tck GM_1x1x1.nii.gz demo01_fibers_connecting.tck -f')
 ```
 
 ## Import the tractogram
@@ -99,15 +88,15 @@ mit.set_threads()
 mit.build_operator()
 
 # perform the fit
-mit.fit( tol_fun=1e-3, max_iter=1000, verbose=False )
+mit.fit( tol_fun=1e-3, max_iter=1000 )
 mit.save_results( path_suffix="_COMMIT1" )
 ```
 
-Retrieve the streamline contributions estimated by COMMIT for later use in COMMIT2:
+<!-- Retrieve the streamline contributions estimated by COMMIT for later use in COMMIT2: -->
 
-```python
+<!-- ```python
 x_nnls, _, _ = mit.get_coeffs( get_normalized=False )
-```
+``` -->
 
 ## Preparing the anatomical prior on bundles
 
@@ -126,39 +115,37 @@ tmp = np.insert( np.cumsum(group_size), 0, 0 )
 group_idx = np.fromiter( [np.arange(tmp[i],tmp[i+1]) for i in range(len(tmp)-1)], dtype=np.object_ )
 ```
 
-Now, we compute the *individual weight for each bundle* in order to penalize all groups of streamlines in the same manner regardless of their cardinality (see Eq. 6):
+Now, we initialize a dictionary of additional parameters for the group lasso regularisation. In this way the *individual weight for each bundle* is computed internally to avoid the introduction of a penalization bias due to different bundles' size (see Eq. 6).
 
 ```python
-group_w = np.empty_like( group_size, dtype=np.float64 )
-for k in range(group_size.size) :
-    group_w[k] = np.sqrt(group_size[k]) / ( np.linalg.norm(x_nnls[group_idx[k]]) + 1e-12 )
-```
-
-Finally, we create the *regularization term* implementing the anatomical prior that axons are organized in bundles. Please recall that this requires a regularization parameter lambda to be defined, i.e. `reg_lambda`:
-
-```python
-reg_lambda = 0.12 # change to suit your needs
-
 params_IC = {}
 params_IC['group_idx'] = group_idx
-params_IC['group_weights'] = group_w
+params_IC['group_weights_cardinality'] = True
+params_IC['group_weights_adaptive'] = True
+```
 
+Finally, we create the *regularization term* implementing the anatomical prior that axons are organized in bundles. Please recall that this requires a percentage of the maximum value of the regularization parameter lambda to be defined, i.e. `perc_lambda`:
+
+```python
+perc_lambda = 0.00025 # change to suit your needs
+
+# set the regularisation
 mit.set_regularisation(
     regularisers   = ('group_lasso', None, None),
     is_nonnegative = (True, True, True), 
-    lambdas        = (reg_lambda, None, None),
+    lambdas        = (perc_lambda, None, None),
     params         = (params_IC, None, None)
 )
 ```
 
-**NB:** the value for `reg_lambda` used in this example is only an empirical value for the purpose of this demo and **should not be taken as a reference** or ground truth value. This value should be adapted to your data!
+**NB:** the value for `perc_lambda` used in this example is only an empirical value for the purpose of this demo and **should not be taken as a reference** or ground truth value. This value should be adapted to your data!
 
 ## Evaluation with the new COMMIT2
 
 We can now fit the streamlines to the diffusion MRI signal using COMMIT2 (i.e. COMMIT with bundle regularization):
 
 ```python
-mit.fit( tol_fun=1e-3, max_iter=1000, verbose=False )
+mit.fit( tol_fun=1e-3, max_iter=1000 )
 mit.save_results( path_suffix="_COMMIT2" )
 ```
 
