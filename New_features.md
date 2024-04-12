@@ -2,8 +2,12 @@
 This tutorial illustrates the new features/improvements implemented in the latest version of `COMMIT` (v2.2.0).
 
 * ### Verbosity
-    We impplemented a new logging system with many different features including different types of progress bars and logging levels at module level. [Here](Logger) you can find the official documentation of the logging module.
+    Implemented a new logging system with many different features including different types of progress bars and logging levels at module level. [Here](Logger) you can find the official documentation of the logging module.
 
+* ### Regularization
+    Changed regularization implementation to be more flexible and allow for different types of regularizations. 
+
+    
 # What's new in COMMIT v2.0.0
 * ### Redundancy reduction
 
