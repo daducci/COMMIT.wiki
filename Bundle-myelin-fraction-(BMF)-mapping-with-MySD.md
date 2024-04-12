@@ -38,7 +38,7 @@ mit.set_threads()
 mit.build_operator()
 
 # Fit model to the data
-mit.fit( tol_fun=1e-3, max_iter=1000, verbose=True )
+mit.fit( tol_fun=1e-3, max_iter=1000 )
 mit.save_results()
 ```
 
