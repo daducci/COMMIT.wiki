@@ -217,7 +217,7 @@ mit.fit( tol_fun=1e-3, max_iter=1000 )
 
 In order to solve the NNLS problem, before starting the fit, the regularisation is set to None and the non negativity constraint is used.
 
-The optimization progress is not displayed in details by default. In order to show it, we set the level of verbosity to 4.
+
 
 ```
 Setting regularisation:                                                    
