@@ -100,8 +100,11 @@ Now, load the data (see [our conventions](Conventions#folder-structure) on the f
 
 ```python
 mit = commit.Evaluation()
+mit.set_verbose(4)
 mit.load_data( 'DWI.nii.gz', 'DWI.scheme' )
 ```
+> **Note**: the `set_verbose(4)` set the verbosity level to 4, which is the highest level of verbosity. This tutorial uses this level to show all the details of the fitting process. Without this command, the verbosity level is set to 3 by default, showing the most important information and a progress bar during the fitting process. For more information about the verbosity levels, see [here](Logger).
+
 
 The output should be something like:
 
@@ -209,7 +212,6 @@ NB: the *number of threads* is automatically set to the maximum number found in 
 To fit the model (`Stick-Zeppelin-Ball` in this case) to the data, simply run:
 
 ```python
-mit.set_verbose(4)
 mit.fit( tol_fun=1e-3, max_iter=1000 )
 ```
 
