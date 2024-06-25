@@ -4,7 +4,7 @@ Assuming you have a tractogram called `tractogram.tck`, a co-registered myelin v
 
 ```python
 import commit
-# commit.setup() # NB: this is required only the first time you run COMMIT
+commit.setup() # NB: this is required only the first time you run COMMIT
 
 # Load the tractogram
 from commit import trk2dictionary
@@ -20,7 +20,7 @@ mit = commit.Evaluation()
 mit.set_config('doNormalizeSignal', False)
 
 # Load the myelin data
-mit.load_data( 'myelin_map.nii.gz', None )
+mit.load_data( 'myelin_map.nii.gz' )
 ```
 
 Now the data are loaded and you are ready to perform MySD:
@@ -28,8 +28,7 @@ Now the data are loaded and you are ready to perform MySD:
 ```python
 # Set model and generate the response functions
 mit.set_model( 'VolumeFractions' )
-mit.model.set()
-mit.generate_kernels( ndirs=1, regenerate=True )
+mit.generate_kernels( regenerate=True )
 mit.load_kernels()
 
 # Load dictionary and buid the operator
