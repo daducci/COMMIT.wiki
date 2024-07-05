@@ -25,7 +25,7 @@ This will download and install COMMIT from the [Python Package Index](https://py
 | __Python 3.12__ | cp312-win_amd64<br>cp312-win32 | cp312-macosx_x86_64<br>cp312-macosx_arm64 | cp312-manylinux_x86_64<br>cp312-manylinux_aarch64 |
 
 > [!NOTE]
-> MacOS wheels requeire MacOS 12.0 (Monterey) or later. If you are using an older version of MacOS, you can build `dmri-commit` from source (see the instructions below).
+> MacOS wheels require MacOS 12.0 (Monterey) or later. If you are using an older version of MacOS, you can build `dmri-commit` from source (see the instructions below).
 
 ## Install from sources
 To be sure of having the latest updates, download the source code from this repository, open the system shell and go to the folder where you downloaded this repository, and run:
