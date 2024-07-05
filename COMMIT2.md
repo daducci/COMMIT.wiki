@@ -1,6 +1,5 @@
 This tutorial illustrates the basics to begin using COMMIT2.
-> ℹ️ **Info**
->
+> [!IMPORTANT]
 > Commands in this tutorial refer to the latest version of COMMIT. Older versions may not be compatible. The list of changes and updates can be found [here](New_features).
 ## Download data
 
@@ -138,7 +137,8 @@ mit.set_regularisation(
 )
 ```
 
-**NB:** the value for `perc_lambda` used in this example is only an empirical value for the purpose of this demo and **should not be taken as a reference** or ground truth value. This value should be adapted to your data!
+> [!IMPORTANT]
+> The value for `perc_lambda` used in this example is only an empirical value for the purpose of this demo and **should not be taken as a reference** or ground truth value. This value should be adapted to your data!
 
 ## Evaluation with the new COMMIT2
 

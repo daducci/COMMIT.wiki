@@ -1,6 +1,7 @@
 This tool allows one to display in a common 3D space all the objects used by COMMIT (DWI data, streamlines etc...) in order to **spot possible inconsistencies between the conventions** of COMMIT and the software that generated the data, e.g. flip in some axes in the DWI data or in the peaks, spatial shift of the streamlines, whether the affine transformation was already applied to the data etc.
 
-**NB**: please note that this tool is very rudimental and is released only for debugging purposes.
+> [!WARNING]
+> Please note that this tool is very rudimental and is released only for debugging purposes.
 
 ![Application screenshot](images/COMMIT_debugger.jpg)
 

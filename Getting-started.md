@@ -1,6 +1,5 @@
 This tutorial illustrates the basics for using the COMMIT framework to **evaluate the evidence of a tractogram**.
-> ℹ️ **Info**
->
+> [!IMPORTANT]
 > Commands in this tutorial refer to the latest version of COMMIT. Older versions may not be compatible. The list of changes and updates can be found [here](New_features).
 
 ## Download data
@@ -103,7 +102,8 @@ mit = commit.Evaluation()
 mit.set_verbose(4)
 mit.load_data( 'DWI.nii.gz', 'DWI.scheme' )
 ```
-> **Note**: the `set_verbose(4)` set the verbosity level to 4, which is the highest level of verbosity. This tutorial uses this level to show all the details of the fitting process. Without this command, the verbosity level is set to 3 by default, showing the most important information and a progress bar during the fitting process. For more information about the verbosity levels, see [here](Logger).
+> [!NOTE]
+> The `set_verbose(4)` set the verbosity level to 4, which is the highest level of verbosity. This tutorial uses this level to show all the details of the fitting process. Without this command, the verbosity level is set to 3 by default, showing the most important information and a progress bar during the fitting process. For more information about the verbosity levels, see [here](Logger).
 
 
 The output should be something like:
@@ -205,7 +205,8 @@ Building linear operator A:
 [ 00:02 ]
 ```
 
-NB: the *number of threads* is automatically set to the maximum number found in the system (4 in this example), but this value can be manually set, e.g., `mit.set_threads( 1 )`.
+> [!NOTE]
+> The *number of threads* is automatically set to the maximum number found in the system (4 in this example), but this value can be manually set, e.g., `mit.set_threads( 1 )`.
 
 ## Fit the model to the data
 

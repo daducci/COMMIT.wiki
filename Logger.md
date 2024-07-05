@@ -1,6 +1,5 @@
 # Logger module
-> ℹ️ **Info**
->
+> [!NOTE]
 > The `dicelib` package includes a logging system that allows to print messages to the console. The logging system is based on the Python `logging` module, which is a standard module in the Python library. The logging system is used to provide information about the execution of the code, such as the progress of the execution, the status of the execution, and any errors or warning that may occur during the execution.
 
 ## Logging levels
