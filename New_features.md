@@ -1,3 +1,9 @@
+# What's new in COMMIT v2.3.0
+* ### Added support for Windows (requires the `pthread-win32` library)
+* ### Operator module
+    The `operator.pyx` module is no longer compiled at runtime. The `build_operator()` method no longer has the `build_dir` argument.
+
+
 # What's new in COMMIT v2.2.0
 This tutorial illustrates the new features/improvements implemented in the latest version of `COMMIT` (v2.2.0).
 
