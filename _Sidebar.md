@@ -4,7 +4,8 @@
   * [[Getting started]]
   * [[Importance of the forward model]]
   * [[COMMIT2]]
-  * [[Bundle myelin fraction (BMF) mapping with MySD]]
+  * [[Estimating bundle-specific myelin content]]
+  * [[Multicompartment model for pathological connectomes]]
 * [[Credits]]
 * Additional information
   * [What's new](https://github.com/daducci/COMMIT/wiki/New_features)
