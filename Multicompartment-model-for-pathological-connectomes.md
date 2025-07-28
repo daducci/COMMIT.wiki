@@ -1,4 +1,4 @@
-This tutorial illustrates the basics to begin dealing with lesions to reproduce results as in [Bosticardo et al., 2023](https://github.com/daducci/COMMIT/wiki/Credits#A-multi-compartment-model-for-pathological-connectomes).
+This tutorial illustrates the basics to begin dealing with lesions to reproduce results as in [(Bosticardo et al., 2023)](https://github.com/daducci/COMMIT/wiki/Credits#A-multi-compartment-model-for-pathological-connectomes).
 
 > [!IMPORTANT]
 > COMING SOON! ;-)
