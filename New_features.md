@@ -1,3 +1,7 @@
+# What's new in COMMIT v2.4.0 🚀
+* ### Multicompartment model for pathological connectome 
+    Introduced a **lesion compartment** to relax the assumption of constant microstructural properties along streamlines. Streamline weights are now **rescaled according to estimated tissue damage**, enabling more realistic estimates in pathological conditions.
+
 # What's new in COMMIT v2.3.0
 * ### Added support for Windows (requires the `pthread-win32` library)
 * ### Operator module

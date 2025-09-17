@@ -166,7 +166,7 @@ Loading the kernels:
 Load in memory the sparse data-structure previously created with `trk2dictionary.run()`:
 
 ```python
-mit.load_dictionary( 'COMMIT' )
+mit.load_dictionary()
 ```
 
 The output should show that around 280K streamlines have been loaded, in addition to 145K segments for the extra-cellular contributions in the 53K voxels of the white matter:

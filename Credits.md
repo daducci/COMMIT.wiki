@@ -56,7 +56,7 @@ Sairanen V, Ocampo-Pineda M, Granziera C, Schiavi S, Daducci A
 ![Reference MBF](images/reference_conf_map.png)
 
 ## Bundle myelin fraction (BMF) mapping of different white matter connections using microstructure informed tractography
-Schiavi A, Lu P-J, Weigel M, Lutti A, Jones DK, Kappos L, Granziera C, Daducci A  
+Schiavi S, Lu P-J, Weigel M, Lutti A, Jones DK, Kappos L, Granziera C, Daducci A  
 *Neuroimage* Vol. 249, 118922 (2022)  
 [Link to publisher](https://www.sciencedirect.com/science/article/pii/S1053811922000520)  
 ![Reference MBF](images/reference_MBF.png)
@@ -64,6 +64,6 @@ Schiavi A, Lu P-J, Weigel M, Lutti A, Jones DK, Kappos L, Granziera C, Daducci A
 ## A multi-compartment model for pathological connectomes
 Bosticardo S, Battocchio M, Schiavi S, Granziera C, Daducci A
 
-*International Society for Magnetic Resonance in Medicine, Toronto* 
-[Link to publisher](https://archive.ismrm.org/2023/0963.html)  
+*Network Neuroscience* (2025)
+[Link to publisher](https://doi.org/10.1162/netn.a.30)  
 ![Reference MBF](images/reference_CL.png)

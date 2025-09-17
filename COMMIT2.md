@@ -68,7 +68,7 @@ import amico
 amico.util.fsl2scheme( 'bvals.txt', 'bvecs.txt', 'DWI.scheme' )
 
 # load the data
-mit = commit.Evaluation( '.', '.' )
+mit = commit.Evaluation()
 mit.load_data( 'DWI.nii.gz', 'DWI.scheme' )
 
 # use a forward-model with 1 Stick for the streamlines and 2 Balls for all the rest
@@ -82,7 +82,7 @@ mit.generate_kernels( regenerate=True )
 mit.load_kernels()
 
 # create the sparse data structures to handle the matrix A
-mit.load_dictionary( 'COMMIT' )
+mit.load_dictionary()
 mit.set_threads()
 mit.build_operator()
 
