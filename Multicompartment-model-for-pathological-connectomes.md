@@ -1,4 +1,4 @@
-This tutorial introduces the basic steps required to dealing with lesions and reproduce the results presented in [Bosticardo et al., 2025](https://doi.org/10.1162/netn.a.30).
+This tutorial introduces the basic steps required to dealing with lesions and reproduce the results presented in [(Bosticardo et al., 2025)](https://doi.org/10.1162/netn.a.30).
 
 > [!NOTE]  
 > To use the model correctly, the scalar map must be additive.
