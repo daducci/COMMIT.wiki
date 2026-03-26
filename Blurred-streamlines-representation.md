@@ -39,11 +39,11 @@ The procedure for using the blurred streamlines representation consists of two m
     - if `blur_clust_groupby` is specified, anatomical information from a NIfTI image containing cortical/subcortical gray matter parcellation is used to group streamlines connecting the same pair of regions. Clustering is then performed within each group using parallel computation, significantly speeding up the process (*fast*).
     - if `blur_clust_groupby` is not set, clustering is performed on the whole-brain tractogram in a single thread (*slow*).
 
-    > [!NOTE]
-    > This step can be skipped if the input tractogram has already been clustered using other software (e.g., [DIPY](https://dipy.org) or [DICElib](https://github.com/dice-lab-vr/dicelib)).
+> [!NOTE]
+> This step can be skipped if the input tractogram has already been clustered using other software (e.g., [DIPY](https://dipy.org) or [DICElib](https://github.com/dice-lab-vr/dicelib)).
 
-    > [!IMPORTANT]
-    > Since the purpose of this clustering step is only to remove highly similar streamlines, we recommend using a relatively small threshold value (e.g., ~2.0–2.5 mm for HCP data, based on empirical observations).
+> [!IMPORTANT]
+> Since the purpose of this clustering step is only to remove highly similar streamlines, we recommend using a relatively small threshold value (e.g., ~2.0–2.5 mm for HCP data, based on empirical observations).
 
 
 2.  **Spatial blur of signal contributions**
@@ -60,8 +60,9 @@ The procedure for using the blurred streamlines representation consists of two m
     - `blur_gauss_extent` (in mm)  
         Controls the width of the Gaussian decay outside the core region, determining how smoothly the contribution *decreases with distance* from the center.
 
-    > [!TIP]
-    > We recommend setting `blur_core_extent` similar to the clustering threshold used in step 1 and `blur_gauss_extent` between 50% and 100% of the voxel size.
-
     Additional parameters allow finer control of the blur, i.e., `blur_spacing` (sampling resolution) and `blur_gauss_min` (minimum Gaussian weight).
     For most use cases, the **default values** of these advanced parameters are sufficient.
+
+> [!TIP]
+> We recommend setting `blur_core_extent` similar to the clustering threshold used in step 1 and `blur_gauss_extent` between 50% and 100% of the voxel size.
+
