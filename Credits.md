@@ -61,9 +61,14 @@ Schiavi S, Lu P-J, Weigel M, Lutti A, Jones DK, Kappos L, Granziera C, Daducci A
 [Link to publisher](https://www.sciencedirect.com/science/article/pii/S1053811922000520)  
 ![Reference MBF](images/reference_MBF.png)
 
-## A multi-compartment model for pathological connectomes
-Bosticardo S, Battocchio M, Schiavi S, Granziera C, Daducci A
+## Blurred streamlines: A novel representation to reduce redundancy in tractography
+Gabusi I, Battocchio M, Bosticardo S, Schiavi S, Daducci A  
+*Medical Image Analysis* Vol. 93, 103101 (2024)  
+[Link to publisher](https://doi.org/10.1016/j.media.2024.103101)  
+![Reference COMMITblur](images/reference_COMMITblur.png)
 
-*Network Neuroscience* (2025)
+## A multi-compartment model for pathological connectomes
+Bosticardo S, Battocchio M, Schiavi S, Granziera C, Daducci A  
+*Network Neuroscience* Vol. 9, 1245–1263 (2025)  
 [Link to publisher](https://doi.org/10.1162/netn.a.30)  
 ![Reference MBF](images/reference_CL.png)
